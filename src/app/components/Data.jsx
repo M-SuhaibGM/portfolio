@@ -1,4 +1,4 @@
- export const projectsData = [
+export const projectsData = [
   {
     id: 1,
     title: "AI-Powered Voice Recruiter Agent",
@@ -45,6 +45,49 @@
       "Built multi-model LLM fallback system for reliable feedback generation",
       "Solved race conditions in payment verification with ref-based guard locks"
     ]
+  },
+  {
+    id: 1,
+    title: "ClickUp Clone — Project Management SaaS",
+    description:
+      "A production-grade, multi-tenant project management app inspired by ClickUp. Real-time collaboration, role-based access, drag-and-drop Kanban boards, file uploads, email notifications, and a full audit log.",
+    role: "Full Stack Developer",
+    image: "/images/projects/clickup.png",
+    gitUrl: "https://github.com/M-SuhaibGM/clickup_backend",
+    previewUrl: "https://clickup-fontend.vercel.app/",
+    tech: [
+      "Next.js",
+      "TypeScript",
+      "Node.js",
+      "Express 5",
+      "Prisma 7",
+      "PostgreSQL",
+      "Socket.IO",
+      "Tailwind CSS",
+      "Shadcn UI",
+      "Zustand",
+      "UploadThing",
+      "Resend",
+      "Neon",
+    ],
+    features: [
+      "Google OAuth 2.0 with JWT access + refresh token rotation and HttpOnly cookies",
+      "Multi-tenant workspaces with Admin/Member roles enforced on both frontend and backend",
+      "Full project → list → task hierarchy with subtasks, comments, and file attachments",
+      "Drag-and-drop Kanban board and compact List View, powered by @dnd-kit",
+      "Real-time sync via Socket.IO — tasks update across all connected clients instantly",
+      "Admin-only Activity History with a full audit log of every workspace event",
+      "Automations (Workflows) — IF-THEN rules that trigger on task events",
+      "Command Palette (⌘K) for global search across workspaces, projects, lists, and tasks",
+      "Dark mode, skeleton loaders, Sonner toasts, and a custom 404 page",
+    ],
+    achievements: [
+      "Solved cross-domain JWT cookie issues (SameSite=None, Secure) for production deployment on Vercel + Render",
+      "Built a real-time pending task count badge in the sidebar using Socket.IO broadcasting",
+      "Implemented role-based access control that blocks unauthorized actions at the API level, not just the UI",
+      "Designed an activity logging system that captures every CRUD action with user attribution",
+      "Dockerized the backend with Prisma auto-migrations and OpenSSL for Alpine Linux",
+    ],
   },
   {
     id: 3, // or your preferred sequence ID
@@ -276,7 +319,7 @@
 
 ];
 
- export const EXPERIENCE_DATA = [
+export const EXPERIENCE_DATA = [
   {
     company: "NIT-SERVICES",
     location: "Lahore, Pakistan",

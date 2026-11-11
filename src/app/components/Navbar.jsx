@@ -2,38 +2,48 @@
 import Link from "next/link";
 import React, { useState, useEffect } from "react";
 import { motion, AnimatePresence } from "framer-motion";
-import { Bars3Icon, XMarkIcon } from "@heroicons/react/24/outline";
+import {
+  Bars3Icon,
+  XMarkIcon,
+  UserIcon,
+  CodeBracketIcon,
+  AcademicCapIcon,
+  EnvelopeIcon,
+  CommandLineIcon,
+  SparklesIcon,
+  BriefcaseIcon,
+} from "@heroicons/react/24/outline";
 import NavLink from "./NavLink";
 import MenuOverlay from "./MenuOverlay";
-import { UserIcon, CodeBracketIcon, AcademicCapIcon, EnvelopeIcon, CommandLineIcon } from "@heroicons/react/24/outline";
 
 const navLinks = [
   { title: "About", path: "#about", icon: <UserIcon className="w-4 h-4" /> },
   { title: "Skills", path: "#skills", icon: <CommandLineIcon className="w-4 h-4" /> },
   { title: "Projects", path: "#projects", icon: <CodeBracketIcon className="w-4 h-4" /> },
-  { title: "Experience", path: "#experience", icon: <CodeBracketIcon className="w-4 h-4" /> },
+  { title: "Experience", path: "#experience", icon: <BriefcaseIcon className="w-4 h-4" /> },
   { title: "Certificates", path: "#certificates", icon: <AcademicCapIcon className="w-4 h-4" /> },
-  { title: "Achievements", path: "#achievements", icon: <EnvelopeIcon className="w-4 h-4" /> },
-  { title: "Contact", path: "#contact", },
+  { title: "Achievements", path: "#achievements", icon: <SparklesIcon className="w-4 h-4" /> },
+  { title: "Contact", path: "#contact", icon: <EnvelopeIcon className="w-4 h-4" /> },
 ];
+
 const Navbar = () => {
   const [isVisible, setIsVisible] = useState(true);
   const [isScrolled, setIsScrolled] = useState(false);
   const [lastScrollY, setLastScrollY] = useState(0);
   const [navbarOpen, setNavbarOpen] = useState(false);
+  const [hoveredIdx, setHoveredIdx] = useState(null);
 
   useEffect(() => {
     const handleScroll = () => {
       const currentScrollY = window.scrollY;
 
-      // 1. Handle background transparency on scroll
-      setIsScrolled(currentScrollY > 20);
+      setIsScrolled(currentScrollY > 30);
 
-      // 2. Handle hide/show on scroll direction
-      if (currentScrollY > lastScrollY && currentScrollY > 100) {
-        setIsVisible(false); // Scrolling down
+      if (currentScrollY > lastScrollY && currentScrollY > 120) {
+        setIsVisible(false);
+        setNavbarOpen(false);
       } else {
-        setIsVisible(true); // Scrolling up
+        setIsVisible(true);
       }
       setLastScrollY(currentScrollY);
     };
@@ -44,71 +54,109 @@ const Navbar = () => {
 
   return (
     <motion.nav
-      initial={{ y: -100 }}
-      animate={{ y: isVisible ? 0 : -100 }}
-      transition={{ duration: 0.4, ease: "easeInOut" }}
-      className="fixed top-4 left-0 right-0 z-50 mx-auto w-[95%] md:w-[90%] lg:w-[75%]"
+      initial={{ y: -100, opacity: 0 }}
+      animate={{ y: isVisible ? 0 : -100, opacity: isVisible ? 1 : 0 }}
+      transition={{ duration: 0.35, ease: [0.16, 1, 0.3, 1] }}
+      // Increased width percentages and max-width below to prevent crowding
+      className="fixed top-5 left-0 right-0 z-50 mx-auto w-[96%] sm:w-[94%] lg:w-[90%] xl:w-[84%] max-w-7xl"
     >
-      <div
-        className={`rounded-full border-4 bg-gray-700 border-cyan-500 transition-all duration-500 ease-in-out px-6 py-2.5 `}
-      >
-        <div className="flex items-center justify-between">
-          {/* Logo Section */}
-          <Link href={"/"} className="flex items-center gap-3 group">
+      {/* Outer Glowing Border wrapper */}
+      <div className="relative group">
+        <div
+          className={`absolute -inset-0.5 bg-gradient-to-r from-cyan-500 via-violet-500 to-fuchsia-500 rounded-full blur-md opacity-40 transition duration-500 ${
+            isScrolled ? "opacity-70 blur-lg" : "group-hover:opacity-60"
+          }`}
+        />
+
+        {/* Main Navbar Pill Container */}
+        <div
+          className={`relative rounded-full transition-all duration-300 ease-out px-4 sm:px-6 py-2.5 flex items-center justify-between border backdrop-blur-xl ${
+            isScrolled
+              ? "bg-slate-950/80 border-cyan-500/30 shadow-[0_8px_32px_rgba(0,0,0,0.5)]"
+              : "bg-slate-900/60 border-white/10 shadow-lg"
+          }`}
+        >
+          {/* Brand/Logo Section */}
+          <Link href="/" className="flex items-center gap-2.5 group/logo py-1">
             <div className="relative">
               <motion.div
-                className="absolute -inset-1 bg-gradient-to-r from-violet-600 to-cyan-400 rounded-full blur opacity-25 group-hover:opacity-75 transition duration-1000"
+                animate={{ rotate: 360 }}
+                transition={{ duration: 15, repeat: Infinity, ease: "linear" }}
+                className="absolute -inset-1 rounded-full bg-gradient-to-r from-cyan-400 via-violet-500 to-fuchsia-500 opacity-70 blur-sm group-hover/logo:opacity-100 transition duration-300"
               />
-              <motion.img
-                whileHover={{ rotate: 360 }}
-                transition={{ duration: 0.7 }}
+              <img
                 src="images/LOGO.png"
-                alt="logo"
-                className="relative w-9 h-9 rounded-full border border-black/10 dark:border-white/20 object-cover"
+                alt="Muhammad Suhaib Logo"
+                className="relative w-8 h-8 sm:w-9 sm:h-9 rounded-full border border-white/20 object-cover transform group-hover/logo:scale-105 transition duration-300"
               />
             </div>
-            <span className="hidden sm:block font-extrabold text-sm tracking-tighter text-slate-900 dark:text-white">
-              Muhammad <span className="text-violet-600 dark:text-cyan-400">Suhaib</span>
-            </span>
+            <div className="flex flex-col">
+              <span className="font-extrabold text-xs sm:text-sm tracking-tight text-white flex items-center gap-1">
+                Muhammad
+                <span className="text-transparent bg-clip-text bg-gradient-to-r from-cyan-400 to-violet-400">
+                  Suhaib
+                </span>
+              </span>
+              <span className="text-[10px] text-slate-400 font-medium tracking-wider uppercase -mt-1 hidden sm:block">
+                Portfolio
+              </span>
+            </div>
           </Link>
 
-          {/* Desktop Nav */}
-          <div className="hidden md:flex items-center">
-            <ul className="flex space-x-2">
+          {/* Desktop Nav Items */}
+          <div className="hidden lg:flex items-center">
+            <ul className="flex items-center space-x-1" onMouseLeave={() => setHoveredIdx(null)}>
               {navLinks.map((link, index) => (
-                <li key={index} className="relative group">
+                <li
+                  key={index}
+                  className="relative px-2.5 xl:px-3.5 py-1.5"
+                  onMouseEnter={() => setHoveredIdx(index)}
+                >
+                  {/* Sliding Hover Pill */}
+                  {hoveredIdx === index && (
+                    <motion.div
+                      layoutId="hoverBg"
+                      className="absolute inset-0 bg-white/10 dark:bg-cyan-500/15 rounded-full border border-cyan-400/20"
+                      initial={false}
+                      transition={{ type: "spring", stiffness: 400, damping: 30 }}
+                    />
+                  )}
+
                   <NavLink href={link.path} title={link.title} icon={link.icon} />
-                  {/* Subtle hover underline */}
-                  <motion.div
-                    className="absolute bottom-0 left-0 w-0 h-[2px] bg-violet-600 dark:bg-cyan-400 transition-all duration-300 group-hover:w-full"
-                  />
                 </li>
               ))}
             </ul>
           </div>
 
-          {/* Mobile Button */}
-          <div className="md:hidden flex items-center">
-            <button
-              onClick={() => setNavbarOpen(!navbarOpen)}
-              className="flex items-center justify-center p-2 rounded-full hover:bg-black/5 dark:hover:bg-white/10 text-slate-800 dark:text-white transition-all"
-            >
-              {navbarOpen ? <XMarkIcon className="h-6 w-6" /> : <Bars3Icon className="h-6 w-6" />}
-            </button>
+          {/* CTA & Mobile Controls */}
+          <div className="flex items-center gap-2">
+            {/* Quick Contact CTA Button */}
+           
+            {/* Mobile Menu Button */}
+            <div className="lg:hidden flex items-center">
+              <button
+                onClick={() => setNavbarOpen(!navbarOpen)}
+                aria-label="Toggle Navigation"
+                className="p-2 rounded-full text-slate-200 hover:text-white hover:bg-white/10 transition-all border border-white/5 active:scale-90"
+              >
+                {navbarOpen ? <XMarkIcon className="h-5 w-5" /> : <Bars3Icon className="h-5 w-5" />}
+              </button>
+            </div>
           </div>
         </div>
       </div>
 
-      {/* Mobile Menu */}
+      {/* Mobile Menu Dropdown */}
       <AnimatePresence>
         {navbarOpen && (
           <motion.div
-            initial={{ opacity: 0, y: -10 }}
-            animate={{ opacity: 1, y: 0 }}
-            exit={{ opacity: 0, y: -10 }}
-            className="absolute top-16 left-0 right-0 p-2"
+            initial={{ opacity: 0, scale: 0.95, y: -10 }}
+            animate={{ opacity: 1, scale: 1, y: 0 }}
+            exit={{ opacity: 0, scale: 0.95, y: -10 }}
+            transition={{ duration: 0.2, ease: "easeOut" }}
+            className="absolute top-16 left-0 right-0 p-2 lg:hidden"
           >
-            <div className="bg-white/95 dark:bg-zinc-900/95 backdrop-blur-2xl border border-black/5 dark:border-white/10 rounded-3xl p-4 shadow-2xl">
+            <div className="bg-slate-950/95 backdrop-blur-2xl border border-cyan-500/30 rounded-3xl p-5 shadow-2xl shadow-cyan-950/50">
               <MenuOverlay links={navLinks} />
             </div>
           </motion.div>
