@@ -318,26 +318,38 @@ export const projectsData = [
   },
 
 ];
-
 export const EXPERIENCE_DATA = [
   {
-    company: "NIT-SERVICES",
+    company: "Arzen Incorporation",
     location: "Lahore, Pakistan",
-    role: "Full Stack Development ",
-    duration: "2025",
-    description: "Contributed to high-performance web solutions and collaborated with senior developers to implement scalable features.",
+    role: "Full Stack Developer Intern",
+    duration: "Nov 2026 – Present",
+    description: "Working as a full-stack development intern, contributing to web applications built with Next.js, React and Node.js.",
     achievements: [
-      "Mastered production-grade Next.js workflows and server-side rendering strategies.",
-      "Optimized database queries and schema designs using Prisma and PostgreSQL.",
-      "Integrated secure authentication systems and role-based access control.",
+      "Building responsive, production-ready interfaces with Next.js and React.",
+      "Developing REST APIs with Node.js and TypeScript.",
+      "Collaborating with the team on scalable features and clean, maintainable code.",
     ],
-    tech: ["Next.js", "Prisma", "PostgreSQL", "Tailwind CSS", "TypeScript"]
+    tech: ["Next.js", "React", "Node.js", "TypeScript", "Tailwind CSS"],
+  },
+  {
+    company: "Naviquis",
+    location: "Islamabad, Pakistan",
+    role: "Full Stack Developer Intern",
+    duration: "Oct 2026",
+    description: "Full-stack development internship, working across React/Next.js frontends and Node.js backends.",
+    achievements: [
+      "Built responsive interfaces with React and Next.js.",
+      "Developed REST APIs with Node.js and Express.",
+      "Worked with PostgreSQL/MongoDB and Prisma for data modelling.",
+    ],
+    tech: ["Next.js", "React", "Node.js", "TypeScript", "PostgreSQL", "Tailwind CSS"],
   },
   {
     company: "Allainet",
     location: "Rawalpindi, Pakistan",
     role: "Full Stack Developer",
-    duration: "2026",
+    duration: "Aug – Sep 2026",
     description: "Built and shipped scalable backend and frontend features across the stack, from NestJS APIs and Next.js interfaces to containerized deployments on AWS with automated CI/CD pipelines.",
     achievements: [
       "Developed modular, maintainable REST APIs with NestJS, PostgreSQL and Prisma.",
@@ -357,5 +369,31 @@ export const EXPERIENCE_DATA = [
       "AWS",
       "Tailwind CSS",
     ],
+  },
+  {
+    company: "Freelance",
+    location: "Remote",
+    role: "Full Stack Developer",
+    duration: "2025 – Present",
+    description: "Delivered full-stack web applications for clients — business websites, dashboards and booking systems built with Next.js, React and Node.js.",
+    achievements: [
+      "Built a car-rental web app with Next.js, TypeScript and Node.js.",
+      "Developed an AI-powered voice recruiter agent with Vapi AI, Groq and Stripe.",
+      "Built a real-time multiplayer Ludo game with Socket.IO.",
+    ],
+    tech: ["Next.js", "React", "Node.js", "TypeScript", "Socket.IO", "Stripe", "Tailwind CSS"],
+  },
+  {
+    company: "NIT-SERVICES",
+    location: "Lahore, Pakistan",
+    role: "Full Stack Development",
+    duration: "2025",
+    description: "Contributed to high-performance web solutions and collaborated with senior developers to implement scalable features.",
+    achievements: [
+      "Mastered production-grade Next.js workflows and server-side rendering strategies.",
+      "Optimized database queries and schema designs using Prisma and PostgreSQL.",
+      "Integrated secure authentication systems and role-based access control.",
+    ],
+    tech: ["Next.js", "Prisma", "PostgreSQL", "Tailwind CSS", "TypeScript"],
   },
 ];

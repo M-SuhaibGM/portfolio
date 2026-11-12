@@ -14,7 +14,6 @@ import {
 
 const TECH_PREVIEW_COUNT = 8;
 
-// "Real-time Multiplayer: Create a room..." -> { label, text }
 const splitLabel = (str) => {
   const match = str.match(/^([^:]{2,40}):\s+(.+)$/);
   return match ? { label: match[1], text: match[2] } : { label: null, text: str };
@@ -39,7 +38,6 @@ const ProjectCard = ({ project, index }) => {
   const hasLive = Boolean(previewUrl) && previewUrl !== "/";
   const hasRepo = Boolean(gitUrl);
 
-  // Only show tabs that actually have content
   const tabs = [
     { id: "features", label: "Features", items: features, Icon: CheckBadgeIcon, color: "emerald" },
     { id: "impact", label: "Impact & Learning", items: achievements, Icon: TrophyIcon, color: "amber" },
@@ -71,18 +69,16 @@ const ProjectCard = ({ project, index }) => {
   const Thumbnail = (
     <motion.div
       whileHover={reduceMotion ? undefined : { scale: 1.05 }}
-      className="relative group rounded-[2rem] overflow-hidden bg-slate-900 shadow-2xl"
+      className="relative group rounded-[2rem] overflow-hidden bg-theme-surface dark:bg-slate-900 shadow-[0_8px_30px_rgba(0,0,0,0.08)]"
     >
-      {/* Animated border glow */}
+      {/* Warm animated border glow */}
       <motion.div
-        className="absolute inset-0 rounded-[2rem] border-2 border-transparent bg-gradient-to-r from-blue-500/50 via-purple-500/50 to-pink-500/50 -z-10 opacity-0 group-hover:opacity-100 transition-opacity duration-500 blur"
-        animate={{
-          backgroundPosition: ["0%", "100%", "0%"],
-        }}
+        className="absolute inset-0 rounded-[2rem] border-2 border-transparent bg-gradient-to-r from-theme-muted/50 via-theme-muted-bg/50 to-theme-accent/50 -z-10 opacity-0 group-hover:opacity-100 transition-opacity duration-500 blur"
+        animate={{ backgroundPosition: ["0%", "100%", "0%"] }}
         transition={{ duration: 3, repeat: Infinity }}
       />
 
-      <div className="relative border-2 border-white/10 rounded-[2rem] overflow-hidden">
+      <div className="relative border-2 border-theme-border dark:border-white/10 rounded-[2rem] overflow-hidden">
         <Image
           src={image}
           alt={`${title} screenshot`}
@@ -92,17 +88,15 @@ const ProjectCard = ({ project, index }) => {
           className="w-full h-auto aspect-video object-cover group-hover:scale-110 transition-transform duration-500"
         />
 
-        {/* Gradient overlay */}
         <motion.div
-          className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/20 to-transparent"
-          initial={{ opacity: 0.4 }}
-          whileHover={{ opacity: 0.2 }}
+          className="absolute inset-0 bg-gradient-to-t from-theme-accent/60 via-black/10 to-transparent"
+          initial={{ opacity: 0.3 }}
+          whileHover={{ opacity: 0.15 }}
           transition={{ duration: 0.3 }}
         />
 
-        {/* Light effect on hover */}
         <motion.div
-          className="absolute inset-0 bg-gradient-to-tr from-transparent via-white/0 to-white/20 opacity-0 group-hover:opacity-100 transition-opacity duration-300"
+          className="absolute inset-0 bg-gradient-to-tr from-transparent via-white/0 to-white/10 opacity-0 group-hover:opacity-100 transition-opacity duration-300"
           initial={{ x: -100, y: -100 }}
           whileHover={{ x: 0, y: 0 }}
           transition={{ duration: 0.5 }}
@@ -116,7 +110,7 @@ const ProjectCard = ({ project, index }) => {
             transition={{ duration: 0.3 }}
           >
             <motion.span
-              className="bg-white text-black px-8 py-4 rounded-full font-black text-sm shadow-2xl backdrop-blur-sm"
+              className="bg-theme-accent text-white px-8 py-4 rounded-full font-black text-sm shadow-2xl backdrop-blur-sm"
               animate={{ y: [0, -8, 0] }}
               transition={{ duration: 2, repeat: Infinity }}
             >
@@ -130,7 +124,6 @@ const ProjectCard = ({ project, index }) => {
 
   return (
     <article className="relative mb-32 lg:mb-48" aria-labelledby={`project-${project.id}-title`}>
-      {/* TOP SECTION: Image + Title (Split 50/50) */}
       <motion.div
         initial={reduceMotion ? false : { opacity: 0, y: 40 }}
         whileInView={{ opacity: 1, y: 0 }}
@@ -138,7 +131,6 @@ const ProjectCard = ({ project, index }) => {
         viewport={{ once: true, margin: "-100px" }}
         className={`flex flex-col ${isEven ? "md:flex-row" : "md:flex-row-reverse"} gap-10 lg:gap-24 items-start`}
       >
-        {/* STICKY THUMBNAIL */}
         <div className="w-full md:w-1/2">
           {hasLive ? (
             <Link
@@ -146,7 +138,7 @@ const ProjectCard = ({ project, index }) => {
               target="_blank"
               rel="noopener noreferrer"
               aria-label={`View ${title} live`}
-              className="block rounded-[2rem] focus:outline-none focus-visible:ring-4 focus-visible:ring-blue-500/50"
+              className="block rounded-[2rem] focus:outline-none focus-visible:ring-4 focus-visible:ring-theme-border-h/50"
             >
               {Thumbnail}
             </Link>
@@ -155,7 +147,6 @@ const ProjectCard = ({ project, index }) => {
           )}
         </div>
 
-        {/* RIGHT SIDE: Title, Description, Tech Stack */}
         <div className="w-full md:w-1/2 py-4">
           <div className="space-y-8">
             {/* Role + links */}
@@ -167,8 +158,8 @@ const ProjectCard = ({ project, index }) => {
               viewport={{ once: true }}
             >
               <motion.span
-                whileHover={{ scale: 1.05, boxShadow: "0 0 20px rgba(59, 130, 246, 0.4)" }}
-                className="px-5 py-2 rounded-full bg-gradient-to-r from-blue-500/20 to-purple-500/20 text-blue-400 text-[10px] font-black uppercase tracking-[0.2em] border border-blue-500/40 backdrop-blur-sm transition-all"
+                whileHover={{ scale: 1.05, boxShadow: `0 0 20px rgb(var(--theme-muted) / 0.3)` }}
+                className="px-5 py-2 rounded-full bg-gradient-to-r from-theme-muted-bg/40 to-theme-muted/20 text-theme-subtext text-[10px] font-black uppercase tracking-[0.2em] border border-theme-border-h/40 backdrop-blur-sm transition-all"
               >
                 {role}
               </motion.span>
@@ -186,9 +177,9 @@ const ProjectCard = ({ project, index }) => {
                       target="_blank"
                       rel="noopener noreferrer"
                       aria-label={`${title} source code on GitHub`}
-                      className="hover:text-blue-500 transition-all opacity-70 hover:opacity-100"
+                      className="hover:opacity-70 transition-all opacity-50"
                     >
-                      <Image src={GithubIcon} alt="" width={24} height={24} className="invert dark:invert-0" />
+                      <Image src={GithubIcon} alt="" width={24} height={24} className="dark:invert-0 invert" />
                     </Link>
                   </motion.div>
                 )}
@@ -199,7 +190,7 @@ const ProjectCard = ({ project, index }) => {
                       target="_blank"
                       rel="noopener noreferrer"
                       aria-label={`${title} live demo`}
-                      className="text-blue-500 hover:text-blue-400 transition-all"
+                      className="text-theme-subtext dark:text-theme-muted hover:text-theme-text transition-all"
                     >
                       <ArrowTopRightOnSquareIcon className="w-6 h-6" />
                     </Link>
@@ -218,11 +209,11 @@ const ProjectCard = ({ project, index }) => {
             >
               <h3
                 id={`project-${project.id}-title`}
-                className="text-3xl lg:text-4xl font-black text-slate-900 dark:text-white tracking-tighter leading-tight"
+                className="text-3xl lg:text-4xl font-black text-theme-text tracking-tighter leading-tight"
               >
                 {title}
               </h3>
-              <p className="text-lg lg:text-xl text-slate-600 dark:text-slate-400 leading-relaxed font-medium">
+              <p className="text-lg lg:text-xl text-theme-muted  leading-relaxed font-medium">
                 {description}
               </p>
             </motion.div>
@@ -235,7 +226,7 @@ const ProjectCard = ({ project, index }) => {
               transition={{ duration: 0.6, delay: 0.3 }}
               viewport={{ once: true }}
             >
-              <div className="flex items-center gap-2 text-blue-500">
+              <div className="flex items-center gap-2 text-theme-subtext dark:text-theme-muted">
                 <CommandLineIcon className="w-5 h-5" />
                 <p className="text-xs font-black uppercase tracking-widest">Core Stack</p>
               </div>
@@ -248,7 +239,7 @@ const ProjectCard = ({ project, index }) => {
                     transition={{ duration: 0.4, delay: idx * 0.05 }}
                     viewport={{ once: true }}
                     whileHover={{ scale: 1.05, y: -2 }}
-                    className="px-4 py-2 bg-gradient-to-br from-slate-100 to-slate-50 dark:from-white/10 dark:to-white/5 border border-slate-300 dark:border-white/20 rounded-lg text-sm text-slate-700 dark:text-slate-300 font-bold hover:shadow-lg hover:shadow-blue-500/20 transition-all cursor-default"
+                    className="px-4 py-2 bg-gradient-to-br from-theme-surface to-theme-bg dark:from-white/10 dark:to-white/5 border border-theme-border dark:border-white/20 rounded-lg text-sm text-theme-subtext dark:text-theme-subtext font-bold hover:border-theme-border-h transition-all cursor-default"
                   >
                     {item}
                   </motion.li>
@@ -266,7 +257,7 @@ const ProjectCard = ({ project, index }) => {
                       aria-expanded={showAllTech}
                       whileHover={{ scale: 1.05 }}
                       whileTap={{ scale: 0.95 }}
-                      className="px-4 py-2 rounded-lg text-sm font-bold text-blue-500 border-2 border-blue-500/40 hover:bg-blue-500/10 hover:border-blue-500/70 transition-all"
+                      className="px-4 py-2 rounded-lg text-sm font-bold text-theme-subtext dark:text-theme-muted border-2 border-theme-border dark:border-theme-border-h/40 hover:bg-theme-muted-bg/30 hover:border-theme-border-h transition-all"
                     >
                       {showAllTech ? "Show less" : `+${hiddenCount} more`}
                     </motion.button>
@@ -278,16 +269,15 @@ const ProjectCard = ({ project, index }) => {
         </div>
       </motion.div>
 
-      {/* BOTTOM SECTION: Tabbed Details (Full Width) */}
+      {/* BOTTOM SECTION: Tabbed Details */}
       {current && (
         <motion.div
-          className="w-full mt-16 pt-8 border-t border-slate-200 dark:border-white/10"
+          className="w-full mt-16 pt-8 border-t border-theme-border dark:border-white/10"
           initial={{ opacity: 0, y: 20 }}
           whileInView={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.6, delay: 0.4 }}
           viewport={{ once: true }}
         >
-          {/* Tab buttons */}
           <div role="tablist" aria-label={`${title} details`} className="flex flex-wrap gap-3 mb-8">
             {tabs.map((t) => (
               <motion.button
@@ -301,19 +291,16 @@ const ProjectCard = ({ project, index }) => {
                 animate={{
                   boxShadow:
                     t.id === current.id
-                      ? `0 10px 30px -5px rgba(${t.color === "emerald" ? "16, 185, 129" : t.color === "amber" ? "217, 119, 6" : "244, 63, 94"
-                      }, 0.4)`
+                      ? `0 10px 30px -5px rgba(${t.color === "emerald" ? "16, 185, 129" : t.color === "amber" ? "217, 119, 6" : "244, 63, 94"}, 0.4)`
                       : "0 0 0 rgba(0, 0, 0, 0)",
                 }}
-                className={`px-5 py-2 rounded-full text-xs font-black uppercase tracking-widest border-2 transition-all duration-300 relative overflow-hidden group ${t.id === current.id
+                className={`px-5 py-2 rounded-full text-xs font-black uppercase tracking-widest border-2 transition-all duration-300 relative overflow-hidden group ${
+                  t.id === current.id
                     ? colorClasses[t.color].active
-                    : "border-slate-300 dark:border-slate-700 text-slate-600 dark:text-slate-400 hover:border-current"
-                  }`}
+                    : "border-theme-border dark:border-slate-700 text-theme-muted  hover:border-theme-border-h"
+                }`}
               >
-                <motion.span
-                  className="absolute inset-0 bg-gradient-to-r opacity-0 group-hover:opacity-10"
-                  initial={false}
-                />
+                <motion.span className="absolute inset-0 bg-gradient-to-r opacity-0 group-hover:opacity-10" initial={false} />
                 <span className="relative flex items-center gap-2">
                   {t.label}
                   <motion.span
@@ -328,7 +315,6 @@ const ProjectCard = ({ project, index }) => {
             ))}
           </div>
 
-          {/* Tab content - Grid filling the full width */}
           <motion.ul
             role="tabpanel"
             className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-x-8 gap-y-10"
@@ -344,7 +330,7 @@ const ProjectCard = ({ project, index }) => {
                   initial={{ opacity: 0, x: -10 }}
                   animate={{ opacity: 1, x: 0 }}
                   transition={{ duration: 0.3, delay: idx * 0.05 }}
-                  className="flex items-start gap-4 text-slate-600 dark:text-slate-400"
+                  className="flex items-start gap-4 text-theme-muted "
                 >
                   <motion.div
                     whileHover={{ scale: 1.1, rotate: 5 }}
@@ -354,7 +340,7 @@ const ProjectCard = ({ project, index }) => {
                   </motion.div>
                   <span className="text-base font-medium leading-relaxed pt-0.5">
                     {label && (
-                      <strong className="text-slate-900 dark:text-white font-black block mb-1">{label}</strong>
+                      <strong className="text-theme-subtext dark:text-theme-text font-black block mb-1">{label}</strong>
                     )}
                     {text}
                   </span>

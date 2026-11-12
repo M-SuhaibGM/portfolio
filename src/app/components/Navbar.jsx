@@ -15,6 +15,7 @@ import {
 } from "@heroicons/react/24/outline";
 import NavLink from "./NavLink";
 import MenuOverlay from "./MenuOverlay";
+import ThemeToggle from "./ThemeToggle";
 
 const navLinks = [
   { title: "About", path: "#about", icon: <UserIcon className="w-4 h-4" /> },
@@ -36,9 +37,7 @@ const Navbar = () => {
   useEffect(() => {
     const handleScroll = () => {
       const currentScrollY = window.scrollY;
-
       setIsScrolled(currentScrollY > 30);
-
       if (currentScrollY > lastScrollY && currentScrollY > 120) {
         setIsVisible(false);
         setNavbarOpen(false);
@@ -47,7 +46,6 @@ const Navbar = () => {
       }
       setLastScrollY(currentScrollY);
     };
-
     window.addEventListener("scroll", handleScroll, { passive: true });
     return () => window.removeEventListener("scroll", handleScroll);
   }, [lastScrollY]);
@@ -57,54 +55,45 @@ const Navbar = () => {
       initial={{ y: -100, opacity: 0 }}
       animate={{ y: isVisible ? 0 : -100, opacity: isVisible ? 1 : 0 }}
       transition={{ duration: 0.35, ease: [0.16, 1, 0.3, 1] }}
-      // Increased width percentages and max-width below to prevent crowding
       className="fixed top-5 left-0 right-0 z-50 mx-auto w-[96%] sm:w-[94%] lg:w-[90%] xl:w-[84%] max-w-7xl"
     >
-      {/* Outer Glowing Border wrapper */}
       <div className="relative group">
         <div
-          className={`absolute -inset-0.5 bg-gradient-to-r from-cyan-500 via-violet-500 to-fuchsia-500 rounded-full blur-md opacity-40 transition duration-500 ${
-            isScrolled ? "opacity-70 blur-lg" : "group-hover:opacity-60"
-          }`}
+          className={`absolute -inset-0.5 bg-gradient-to-r from-theme-muted via-theme-muted-bg to-theme-accent rounded-full blur-md transition duration-500 ${isScrolled ? "opacity-30 blur-lg" : "opacity-15 group-hover:opacity-25"
+            }`}
         />
 
-        {/* Main Navbar Pill Container */}
         <div
-          className={`relative rounded-full transition-all duration-300 ease-out px-4 sm:px-6 py-2.5 flex items-center justify-between border backdrop-blur-xl ${
-            isScrolled
-              ? "bg-slate-950/80 border-cyan-500/30 shadow-[0_8px_32px_rgba(0,0,0,0.5)]"
-              : "bg-slate-900/60 border-white/10 shadow-lg"
-          }`}
+          className={`relative rounded-full transition-all duration-300 ease-out px-4 sm:px-6 py-2.5 flex items-center justify-between border backdrop-blur-xl ${isScrolled
+              ? "bg-theme-bg/90 border-theme-border shadow-[0_8px_32px_rgba(0,0,0,0.08)]"
+              : "bg-theme-bg/70 border-theme-border/60 shadow-[0_4px_16px_rgba(0,0,0,0.06)]"
+            }`}
         >
-          {/* Brand/Logo Section */}
           <Link href="/" className="flex items-center gap-2.5 group/logo py-1">
             <div className="relative">
               <motion.div
                 animate={{ rotate: 360 }}
                 transition={{ duration: 15, repeat: Infinity, ease: "linear" }}
-                className="absolute -inset-1 rounded-full bg-gradient-to-r from-cyan-400 via-violet-500 to-fuchsia-500 opacity-70 blur-sm group-hover/logo:opacity-100 transition duration-300"
+                className="absolute -inset-1 rounded-full bg-gradient-to-r from-theme-muted via-theme-muted-bg to-theme-accent opacity-50 blur-sm group-hover/logo:opacity-80 transition duration-300"
               />
               <img
                 src="images/LOGO.png"
                 alt="Muhammad Suhaib Logo"
-                className="relative w-8 h-8 sm:w-9 sm:h-9 rounded-full border border-white/20 object-cover transform group-hover/logo:scale-105 transition duration-300"
+                className="relative w-8 h-8 sm:w-9 sm:h-9 rounded-full border border-theme-border object-cover transform group-hover/logo:scale-105 transition duration-300"
               />
             </div>
             <div className="flex flex-col">
-              <span className="font-extrabold text-xs sm:text-sm tracking-tight text-white flex items-center gap-1">
+              <span className="font-extrabold text-xs sm:text-sm tracking-tight text-theme-subtext flex items-center gap-1">
                 Muhammad
-                <span className="text-transparent bg-clip-text bg-gradient-to-r from-cyan-400 to-violet-400">
-                  Suhaib
-                </span>
+                <span className="text-theme-muted">Suhaib</span>
               </span>
-              <span className="text-[10px] text-slate-400 font-medium tracking-wider uppercase -mt-1 hidden sm:block">
+              <span className="text-[10px] text-theme-muted font-medium tracking-wider uppercase -mt-1 hidden sm:block">
                 Portfolio
               </span>
             </div>
           </Link>
 
-          {/* Desktop Nav Items */}
-          <div className="hidden lg:flex items-center">
+          <div className="hidden lg:flex items-center gap-2">
             <ul className="flex items-center space-x-1" onMouseLeave={() => setHoveredIdx(null)}>
               {navLinks.map((link, index) => (
                 <li
@@ -112,41 +101,39 @@ const Navbar = () => {
                   className="relative px-2.5 xl:px-3.5 py-1.5"
                   onMouseEnter={() => setHoveredIdx(index)}
                 >
-                  {/* Sliding Hover Pill */}
                   {hoveredIdx === index && (
                     <motion.div
                       layoutId="hoverBg"
-                      className="absolute inset-0 bg-white/10 dark:bg-cyan-500/15 rounded-full border border-cyan-400/20"
+                      className="absolute inset-0 bg-theme-muted-bg/60 rounded-full border border-theme-border-h/30"
                       initial={false}
                       transition={{ type: "spring", stiffness: 400, damping: 30 }}
                     />
                   )}
-
                   <NavLink href={link.path} title={link.title} icon={link.icon} />
                 </li>
               ))}
             </ul>
+
+            {/* Theme toggle — desktop */}
+            <div className="ml-1 pl-2 border-l border-theme-border/50">
+              <ThemeToggle />
+            </div>
           </div>
 
-          {/* CTA & Mobile Controls */}
-          <div className="flex items-center gap-2">
-            {/* Quick Contact CTA Button */}
-           
-            {/* Mobile Menu Button */}
-            <div className="lg:hidden flex items-center">
-              <button
-                onClick={() => setNavbarOpen(!navbarOpen)}
-                aria-label="Toggle Navigation"
-                className="p-2 rounded-full text-slate-200 hover:text-white hover:bg-white/10 transition-all border border-white/5 active:scale-90"
-              >
-                {navbarOpen ? <XMarkIcon className="h-5 w-5" /> : <Bars3Icon className="h-5 w-5" />}
-              </button>
-            </div>
+          <div className="lg:hidden flex items-center gap-2">
+            {/* Theme toggle — mobile */}
+            <ThemeToggle />
+            <button
+              onClick={() => setNavbarOpen(!navbarOpen)}
+              aria-label="Toggle Navigation"
+              className="p-2 rounded-full text-theme-subtext hover:text-theme-text hover:bg-theme-muted-bg/60 transition-all border border-theme-border/50 active:scale-90"
+            >
+              {navbarOpen ? <XMarkIcon className="h-5 w-5" /> : <Bars3Icon className="h-5 w-5" />}
+            </button>
           </div>
         </div>
       </div>
 
-      {/* Mobile Menu Dropdown */}
       <AnimatePresence>
         {navbarOpen && (
           <motion.div
@@ -156,7 +143,7 @@ const Navbar = () => {
             transition={{ duration: 0.2, ease: "easeOut" }}
             className="absolute top-16 left-0 right-0 p-2 lg:hidden"
           >
-            <div className="bg-slate-950/95 backdrop-blur-2xl border border-cyan-500/30 rounded-3xl p-5 shadow-2xl shadow-cyan-950/50">
+            <div className="bg-theme-bg/95 backdrop-blur-2xl border border-theme-border rounded-3xl p-5 shadow-[0_20px_60px_rgba(0,0,0,0.1)]">
               <MenuOverlay links={navLinks} />
             </div>
           </motion.div>

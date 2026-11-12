@@ -2,49 +2,116 @@
 @import 'tailwindcss/components';
 @import 'tailwindcss/utilities';
 
-/* 1. Set global transitions for smooth theme switching */
+/* =========================================================
+   THEME TOKENS — edit these variables to retheme the site
+   Palette: "Sandstone & Terracotta" (light) / "Midnight Espresso" (dark)
+   ========================================================= */
+:root {
+  /* Backgrounds */
+  --theme-bg: 250 247 244;
+  /* #FAF7F4 — warm off-white page bg    */
+  --theme-surface: 243 238 232;
+  /* #F3EEE8 — card / panel bg           */
+  --theme-muted-bg: 230 223 214;
+  /* #E6DFD6 — section tint / chip       */
+
+  /* Text */
+  --theme-text: 28 25 23;
+  /* #1C1917 — primary text (near-black) */
+  --theme-subtext: 87 78 70;
+  /* #574E46 — secondary / labels        */
+  --theme-muted: 28 25 23;
+  /* #1C1917 — muted / placeholder       */
+
+  /* Accent (buttons, strong elements) — terracotta */
+  --theme-accent: 194 101 61;
+  /* #C2653D — warm terracotta accent    */
+
+  /* Borders */
+  --theme-border: 226 219 210;
+  /* #E2DBD2 — default border            */
+  --theme-border-h: 194 101 61;
+  /* #C2653D — hover border (accent)     */
+}
+
+.dark {
+  --theme-bg: 24 22 21;
+  /* #181615 — deep espresso bg          */
+  --theme-surface: 32 29 27;
+  /* #201D1B — card / panel bg           */
+  --theme-muted-bg: 45 41 38;
+  /* #2D2926 — section tint / chip       */
+  --theme-text: 245 240 235;
+  /* #F5F0EB — warm white text           */
+  --theme-subtext: 196 185 174;
+  /* #C4B9AE — secondary / labels        */
+  --theme-muted: 128 118 108;
+  /* #80766C — muted / placeholder       */
+  --theme-accent: 232 141 98;
+  /* #E88D62 — brighter terracotta       */
+  --theme-border: 58 53 48;
+  /* #3A3530 — default border            */
+  --theme-border-h: 232 141 98;
+  /* #E88D62 — hover border (accent)     */
+}
+
 * {
   transition-property: background-color, border-color, color;
   transition-duration: 300ms;
 }
 
-/* 2. Base Styles */
 @layer base {
   html {
     scroll-behavior: smooth;
   }
 
-  /* Default (Light Mode) */
   body {
-    background-color: #f8fafc; /* bg-slate-50 */
-    color: #1e293b; /* text-slate-900 */
+    background-color: rgb(var(--theme-bg));
+    color: rgb(var(--theme-text));
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
   }
-
-  /* Dark Mode Overrides */
-  .dark body {
-    background-color: #0a0a0a;
-    color: #f8fafc; /* This is the equivalent of text-slate-100 */
-  }
 }
 
-/* 3. Custom Scrollbar (Optional but looks modern) */
+/* Scrollbar */
 ::-webkit-scrollbar {
-  width: 8px;
+  width: 6px;
 }
 
 ::-webkit-scrollbar-track {
-  background-color: transparent;
+  background-color: rgb(var(--theme-muted-bg));
 }
 
 ::-webkit-scrollbar-thumb {
-  background-color: theme('colors.slate.300');
-  background-color: theme('colors.slate.800');
-  border-radius: 9999px; /* rounded-full */
+  background-color: rgb(var(--theme-muted));
+  border-radius: 9999px;
 }
 
 ::-webkit-scrollbar-thumb:hover {
-  background-color: #cbd5e1; /* bg-slate-400 */
-  background-color: #374151; /* dark:bg-slate-700 */
+  background-color: rgb(var(--theme-accent));
+}
+
+@layer utilities {
+  .text-gradient-warm {
+    background: linear-gradient(135deg, rgb(var(--theme-accent)) 0%, rgb(var(--theme-muted)) 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+
+  .text-gradient-reverse {
+    background: linear-gradient(135deg, rgb(var(--theme-muted)) 0%, rgb(var(--theme-accent)) 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+
+  .hover-warm-lift {
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+  }
+
+  .hover-warm-lift:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 20px 60px rgb(var(--theme-accent) / 0.12);
+  }
 }

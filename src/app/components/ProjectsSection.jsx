@@ -21,20 +21,13 @@ const ProjectsSection = () => {
     hidden: { opacity: 0 },
     visible: {
       opacity: 1,
-      transition: {
-        staggerChildren: 0.2,
-        delayChildren: 0.1,
-      },
+      transition: { staggerChildren: 0.2, delayChildren: 0.1 },
     },
   };
 
   const itemVariants = {
     hidden: { opacity: 0, y: 20 },
-    visible: {
-      opacity: 1,
-      y: 0,
-      transition: { duration: 0.6, ease: "easeOut" },
-    },
+    visible: { opacity: 1, y: 0, transition: { duration: 0.6, ease: "easeOut" } },
   };
 
   return (
@@ -42,20 +35,14 @@ const ProjectsSection = () => {
       {/* Animated background elements */}
       <div className="absolute inset-0 -z-10 overflow-hidden">
         <motion.div
-          animate={{
-            y: [0, -20, 0],
-            opacity: [0.3, 0.2, 0.3],
-          }}
+          animate={{ y: [0, -20, 0], opacity: [0.3, 0.2, 0.3] }}
           transition={{ duration: 8, repeat: Infinity, ease: "easeInOut" }}
-          className="absolute -top-40 -right-40 w-80 h-80 bg-blue-500/20 rounded-full blur-3xl"
+          className="absolute -top-40 -right-40 w-80 h-80 bg-theme-muted/15 rounded-full blur-3xl"
         />
         <motion.div
-          animate={{
-            y: [0, 20, 0],
-            opacity: [0.3, 0.2, 0.3],
-          }}
+          animate={{ y: [0, 20, 0], opacity: [0.3, 0.2, 0.3] }}
           transition={{ duration: 10, repeat: Infinity, ease: "easeInOut", delay: 1 }}
-          className="absolute -bottom-40 -left-40 w-80 h-80 bg-purple-500/20 rounded-full blur-3xl"
+          className="absolute -bottom-40 -left-40 w-80 h-80 bg-theme-muted-bg/25 rounded-full blur-3xl"
         />
       </div>
 
@@ -66,9 +53,8 @@ const ProjectsSection = () => {
         transition={{ duration: 0.8 }}
         viewport={{ once: true }}
       >
-        {/* Animated title */}
         <motion.h2
-          className="text-5xl md:text-7xl font-black text-slate-900 dark:text-white tracking-tighter leading-tight"
+          className="text-5xl md:text-7xl font-black text-theme-text tracking-tighter leading-tight"
           initial={{ opacity: 0, y: 20 }}
           whileInView={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.8, delay: 0.1 }}
@@ -76,28 +62,25 @@ const ProjectsSection = () => {
         >
           Case{" "}
           <motion.span
-            className="inline-block bg-gradient-to-r from-blue-500 via-cyan-500 to-purple-500 bg-clip-text text-transparent"
+            className="inline-block bg-gradient-to-r from-theme-accent via-theme-muted to-theme-accent bg-clip-text text-transparent"
             animate={{ backgroundPosition: ["0%", "100%", "0%"] }}
             transition={{ duration: 8, repeat: Infinity }}
-            style={{
-              backgroundSize: "200% 100%",
-            }}
+            style={{ backgroundSize: "200% 100%" }}
           >
             Studies
           </motion.span>
         </motion.h2>
 
         <motion.p
-          className="max-w-2xl mx-auto text-lg text-slate-600 dark:text-slate-400 font-medium leading-relaxed"
+          className="max-w-2xl mx-auto text-lg text-theme-muted font-medium leading-relaxed"
           initial={{ opacity: 0 }}
           whileInView={{ opacity: 1 }}
           transition={{ duration: 0.8, delay: 0.2 }}
           viewport={{ once: true }}
         >
-          {projectsData.length} full-stack projects, from AI products to real-time apps. Explore innovative solutions I've built.
+          {projectsData.length} full-stack projects, from AI products to real-time apps. Explore innovative solutions I&apos;ve built.
         </motion.p>
 
-        {/* Filter buttons with enhanced animations */}
         {categories.length > 0 && (
           <motion.div
             role="group"
@@ -119,12 +102,12 @@ const ProjectsSection = () => {
                 whileTap={{ scale: 0.98 }}
                 className={`px-6 py-3 rounded-full text-xs font-black uppercase tracking-widest border-2 transition-all duration-300 relative overflow-hidden group ${
                   active === cat
-                    ? "bg-blue-500 text-white border-blue-500 shadow-lg shadow-blue-500/50"
-                    : "border-slate-300 dark:border-slate-700 text-slate-600 dark:text-slate-400 hover:border-blue-500 dark:hover:border-blue-400"
+                    ? "bg-theme-accent text-white border-theme-accent shadow-lg"
+                    : "border-theme-border dark:border-slate-700 text-theme-muted hover:border-theme-border-h hover:text-theme-subtext"
                 }`}
               >
                 <motion.span
-                  className="absolute inset-0 bg-gradient-to-r from-blue-400 to-purple-500 opacity-0 group-hover:opacity-10 transition-opacity"
+                  className="absolute inset-0 bg-gradient-to-r from-theme-muted to-theme-muted-bg opacity-0 group-hover:opacity-20 transition-opacity"
                   initial={false}
                 />
                 <span className="relative">{cat}</span>
@@ -134,20 +117,13 @@ const ProjectsSection = () => {
         )}
       </motion.div>
 
-      {/* Project cards grid */}
       <motion.div
         className="flex flex-col"
         initial="hidden"
         whileInView="visible"
         variants={{
           hidden: { opacity: 0 },
-          visible: {
-            opacity: 1,
-            transition: {
-              staggerChildren: 0.15,
-              delayChildren: 0.2,
-            },
-          },
+          visible: { opacity: 1, transition: { staggerChildren: 0.15, delayChildren: 0.2 } },
         }}
         viewport={{ once: true, margin: "-100px" }}
       >
