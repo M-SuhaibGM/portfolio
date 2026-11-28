@@ -113,7 +113,7 @@ const AboutSection = () => {
               </div>
               <div>
                 <p className="text-[11px] opacity-70 uppercase font-black tracking-widest">Current Location</p>
-                <span className="text-base font-bold">Islamabad, Pakistan</span>
+                <span className="text-base font-bold">Lahore, Pakistan</span>
               </div>
             </div>
           </motion.div>

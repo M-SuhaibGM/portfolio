@@ -116,7 +116,7 @@ const HeroSection = () => {
           {/* Location */}
           <div className="flex items-center gap-1.5 text-theme-muted text-sm mb-6">
             <MapPinIcon className="w-4 h-4 text-theme-subtext flex-shrink-0" />
-            <span>Based in Islamabad, Punjab — available remotely</span>
+            <span>Based in Lahore, Pakistan — available remotely</span>
           </div>
 
           {/* Buttons */}

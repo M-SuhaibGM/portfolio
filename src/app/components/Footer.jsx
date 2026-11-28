@@ -23,7 +23,7 @@ const Footer = () => {
             </Link>
             <p className="text-theme-muted max-w-xs leading-relaxed">
               Crafting high-performance web experiences with modern tech stacks.
-              Based in Islamabad, Pakistan.
+              Based in Lahore, Pakistan.
             </p>
           </div>
 

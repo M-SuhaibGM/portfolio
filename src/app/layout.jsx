@@ -43,7 +43,7 @@ export default function RootLayout({ children }) {
     description: 'Full stack web developer specializing in React, Node.js, and modern web technologies',
     address: {
       '@type': 'PostalAddress',
-      addressLocality: 'Islamabad',
+      addressLocality: 'Lahore',
       addressCountry: 'PK',
     },
     sameAs: [

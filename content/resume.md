@@ -13,7 +13,11 @@ Full Stack Engineer (Next.js and React, frontend expert, MERN stack). Goes by "s
 
 ## Availability
 
-Suhaib is currently available for work and available remotely. He is based in Lahore, Pakistan. His materials do not state any preference or plan about relocating to, or working in, a specific country.
+Suhaib is currently available for work. He is open to remote roles (working remotely for companies anywhere) and to onsite roles in Lahore, Pakistan only. He is based in Lahore, Pakistan. He is not open to onsite roles, relocation or working in person anywhere else, in other cities of Pakistan or in other countries (for example the UAE). If asked about onsite work or relocation outside Lahore, answer that he is not open to it and that remote work is the option.
+
+## Personal
+
+Suhaib is single and straight. If a visitor asks about his relationship status or orientation, answer plainly that he is single and straight.
 
 ## Summary
 
