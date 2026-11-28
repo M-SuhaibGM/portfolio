@@ -1,6 +1,6 @@
 # Muhammad Suhaib
 
-Full Stack Engineer (Next.js and React, frontend expert, MERN stack). Goes by "suhaib". Based in Islamabad, Pakistan.
+Full Stack Engineer (Next.js and React, frontend expert, MERN stack). Goes by "suhaib". Based in Lahore, Pakistan.
 
 ## Contact
 
@@ -8,16 +8,16 @@ Full Stack Engineer (Next.js and React, frontend expert, MERN stack). Goes by "s
 - Portfolio: https://msuhaibgm.vercel.app
 - GitHub: https://github.com/M-SuhaibGM
 - LinkedIn: https://www.linkedin.com/in/muhammad-suhaib-811452326/
-- Location: Islamabad, Pakistan
+- Location: Lahore, Pakistan
 - CV: downloadable as a PDF from the "Download CV" button.
 
 ## Availability
 
-Suhaib is currently available for work and available remotely. He is based in Islamabad, Punjab, Pakistan. His materials do not state any preference or plan about relocating to, or working in, a specific country.
+Suhaib is currently available for work and available remotely. He is based in Lahore, Pakistan. His materials do not state any preference or plan about relocating to, or working in, a specific country.
 
 ## Summary
 
-Full-stack developer with hands-on experience building and deploying 6 production applications. Skilled in Next.js, TypeScript, Docker and CI/CD pipelines. Has delivered SaaS products with integrated AI, payment systems and real-time features, from concept to cloud deployment.
+Full-stack developer with experience across five full-stack roles, building production web apps with Next.js, React, TypeScript, Node.js/Express, NestJS and PostgreSQL. Skilled in REST API design, JWT/OAuth authentication, real-time systems (Socket.IO) and AI/LLM integrations (OpenAI, Groq, Vapi AI). Shipped a client car-rental platform to AWS and deployed a ClickUp-style work management platform.
 
 ## Key achievements
 
@@ -30,13 +30,27 @@ BS Computer Science, University of Okara (2022 to 2026), Renala Khurd, Pakistan.
 
 ## Experience
 
-### Freelance Full-Stack Developer (self employed, remote, Sep 2025 to present)
+Roles, newest first. His current (latest) company is Start Solutions.
 
-Delivered a car rental management system for an Australian client using Next.js, Prisma, MySQL, Stripe, NextAuth, ImageKit/UploadThing, Nodemailer, Recharts, jsPDF and html2canvas.
+### Full Stack Developer, Start Solutions (Jhelum, Pakistan, Nov 2026 to present)
 
-### Junior Full-Stack Developer, NIT-Services (Lahore, internship, Mar 2025 to Jun 2025)
+Current role. Building web application features with React, Next.js, Node.js and TypeScript, including backend APIs and database integration.
 
-Collaborated on production-grade client projects using scalable TypeScript and the Next.js App Router, with optimized server and client rendering patterns. Improved maintainability by turning repetitive UI sections into reusable components, and followed structured Git workflows for team development.
+### Full-Stack Developer Intern, Naviquis (Islamabad, Pakistan, Oct 2026)
+
+Improved React app performance through code splitting, image optimization and lazy loading, reaching Lighthouse Performance scores of 95+.
+
+### Full-Stack Developer Intern, Allainet (Rawalpindi, Pakistan, Aug 2026 to Sep 2026)
+
+Developed and maintained Next.js and TypeScript features, integrating responsive interfaces with backend APIs alongside the engineering team.
+
+### Freelance Full-Stack Developer (self employed, remote, Aug 2025 to May 2026)
+
+Designed and built a complete car-rental web application for an international client (Next.js, Node.js, PostgreSQL), from concept to AWS cloud deployment, and delivered the source code via GitHub. Stack included Prisma, MySQL, Stripe, NextAuth, ImageKit/UploadThing, Nodemailer, Recharts, jsPDF and html2canvas.
+
+### Full-Stack Developer Intern, NIT-Services (Lahore, Pakistan, Mar 2025 to Jun 2025)
+
+Contributed to production client projects using TypeScript and the Next.js App Router, applying optimized server and client rendering patterns. Improved maintainability by turning repetitive UI sections into reusable components, and followed structured Git workflows for team development.
 
 ## Skills
 

@@ -3,7 +3,7 @@ import { useEffect, useMemo, useRef, useState } from "react";
 import { Canvas, useFrame, useThree } from "@react-three/fiber";
 import { useTexture } from "@react-three/drei";
 import { useTheme } from "next-themes";
-import { AdditiveBlending, BackSide, BufferAttribute, BufferGeometry, Color, MathUtils, NormalBlending, SRGBColorSpace } from "three";
+import { AdditiveBlending, BackSide, BufferAttribute, BufferGeometry, Color, CanvasTexture, MathUtils, NormalBlending, SRGBColorSpace, DoubleSide } from "three";
 import { REDUCED_MOTION_QUERY, useMediaQuery } from "@/lib/media";
 import { useQualityStore } from "@/lib/store";
 import { useDevice } from "@/lib/useDevice";
@@ -280,6 +280,77 @@ function AccentStars({ color, dark, low, reduceMotion }) {
   );
 }
 
+// Contact-themed icons (24x24 stroke paths) that orbit the Earth: mail, chat, phone, pin, send, @.
+const CONTACT_ICONS = [
+  ["M4 4h16a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2z", "m22 7-10 6L2 7"],
+  ["M7.9 20A9 9 0 1 0 4 16.1L2 22Z"],
+  ["M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"],
+  ["M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z", "M12 7a3 3 0 1 0 0 6 3 3 0 0 0 0-6z"],
+  ["m22 2-7 20-4-9-9-4Z", "M22 2 11 13"],
+  ["M12 8a4 4 0 1 0 0 8 4 4 0 0 0 0-8z", "M16 8v5a3 3 0 0 0 6 0v-1a10 10 0 1 0-4 8"],
+];
+const ORBIT_RADIUS = 2.05;
+
+// An icon on a round, theme-coloured chip, drawn once to a canvas.
+function iconTexture(paths, accent, bg) {
+  const c = document.createElement("canvas");
+  c.width = c.height = 128;
+  const g = c.getContext("2d");
+  g.beginPath();
+  g.arc(64, 64, 60, 0, Math.PI * 2);
+  g.globalAlpha = 0.8;
+  g.fillStyle = bg;
+  g.fill();
+  g.globalAlpha = 0.7;
+  g.lineWidth = 3;
+  g.strokeStyle = accent;
+  g.stroke();
+  g.globalAlpha = 1;
+  g.translate(32, 32);
+  g.scale(64 / 24, 64 / 24);
+  g.lineWidth = 2;
+  g.lineCap = g.lineJoin = "round";
+  paths.forEach((d) => g.stroke(new Path2D(d)));
+  const t = new CanvasTexture(c);
+  t.colorSpace = SRGBColorSpace;
+  return t;
+}
+
+// Contact icons circling the Earth on a tilted, faint ring. The Earth hides the ones passing behind it.
+function ContactOrbit({ accent, bg, low, reduceMotion }) {
+  const ref = useRef();
+  const invalidate = useThree((s) => s.invalidate);
+  const textures = useMemo(
+    () => (low ? CONTACT_ICONS.slice(0, 4) : CONTACT_ICONS).map((paths) => iconTexture(paths, accent, bg)),
+    [low, accent, bg],
+  );
+  useEffect(() => {
+    invalidate();
+    return () => textures.forEach((t) => t.dispose());
+  }, [textures, invalidate]);
+  useFrame((_, delta) => {
+    if (!reduceMotion) ref.current.rotation.y += delta * 0.12;
+  });
+  return (
+    <group rotation-x={0.4} rotation-z={-0.25}>
+      <group ref={ref}>
+        <mesh rotation-x={-Math.PI / 2}>
+          <ringGeometry args={[ORBIT_RADIUS - 0.006, ORBIT_RADIUS + 0.006, 128]} />
+          <meshBasicMaterial color={accent} transparent opacity={0.25} side={DoubleSide} depthWrite={false} toneMapped={false} />
+        </mesh>
+        {textures.map((map, i) => {
+          const a = (i / textures.length) * Math.PI * 2;
+          return (
+            <sprite key={i} position={[Math.cos(a) * ORBIT_RADIUS, 0, Math.sin(a) * ORBIT_RADIUS]} scale={0.42}>
+              <spriteMaterial map={map} transparent depthWrite={false} toneMapped={false} />
+            </sprite>
+          );
+        })}
+      </group>
+    </group>
+  );
+}
+
 // Reads where the page is: `visible` fades the whole scene in at `startId` and out after `focusId`;
 // `focus` (0 -> 1) is how far `focusId` has arrived. Cheap: two rect reads per scroll frame.
 function useScrollState(startId, focusId, invalidate, setFrameloop, reduceMotion) {
@@ -320,7 +391,7 @@ function useScrollState(startId, focusId, invalidate, setFrameloop, reduceMotion
   return target;
 }
 
-function Globe({ starColor, dark, startId, focusId, wrapRef, low, reduceMotion }) {
+function Globe({ colors, dark, startId, focusId, wrapRef, low, reduceMotion }) {
   const { isMobile } = useDevice();
   const viewport = useThree((s) => s.viewport);
   const invalidate = useThree((s) => s.invalidate);
@@ -371,8 +442,10 @@ function Globe({ starColor, dark, startId, focusId, wrapRef, low, reduceMotion }
   return (
     <>
       {dark && <Sky low={low} reduceMotion={reduceMotion} />}
-      <AccentStars color={starColor} dark={dark} low={low} reduceMotion={reduceMotion} />
+      <AccentStars color={colors.accent} dark={dark} low={low} reduceMotion={reduceMotion} />
       <group ref={moveRef}>
+        <ContactOrbit accent={colors.accent} bg={colors.bg} low={low} reduceMotion={reduceMotion} />
+
         <group rotation-x={TILT}>
           <group ref={spinRef}>
             <mesh>
@@ -404,12 +477,18 @@ export default function ContactGlobe({ startId = "certificates", focusId = "cont
   const reduceMotion = useMediaQuery(REDUCED_MOTION_QUERY);
   const { resolvedTheme } = useTheme();
   const [ready, setReady] = useState(false);
-  const [starColor, setStarColor] = useState("#e88d62");
+  const [colors, setColors] = useState({ accent: "#e88d62", bg: "#181615" });
   // Read the accent from the page's CSS variable; next-themes updates the class after children's effects, so wait a frame.
   useEffect(() => {
     const id = requestAnimationFrame(() => {
-      const [r, g, b] = getComputedStyle(document.documentElement).getPropertyValue("--theme-accent").trim().split(/\s+/).map(Number);
-      if (![r, g, b].some(Number.isNaN) && b !== undefined) setStarColor(`rgb(${r}, ${g}, ${b})`);
+      const style = getComputedStyle(document.documentElement);
+      const rgb = (name) => {
+        const [r, g, b] = style.getPropertyValue(name).trim().split(/\s+/).map(Number);
+        return [r, g, b].some(Number.isNaN) || b === undefined ? null : `rgb(${r}, ${g}, ${b})`;
+      };
+      const accent = rgb("--theme-accent");
+      const bg = rgb("--theme-bg");
+      if (accent && bg) setColors({ accent, bg });
     });
     return () => cancelAnimationFrame(id);
   }, [resolvedTheme]);
@@ -433,7 +512,7 @@ export default function ContactGlobe({ startId = "certificates", focusId = "cont
         >
           <QualityMonitor />
           <Globe
-            starColor={starColor}
+            colors={colors}
             startId={startId}
             focusId={focusId}
             wrapRef={wrapRef}

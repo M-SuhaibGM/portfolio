@@ -8,12 +8,12 @@ export type Experience = {
 // Newest first.
 export const experience: Experience[] = [
   {
-    role: "Full Stack Developer Intern",
-    company: "Arzen Incorporation",
+    role: "Full Stack Developer",
+    company: "Start Solutions",
     dates: "Nov 2026 – Present",
     bullets: [
-      "Building responsive, production-ready interfaces with Next.js and React.",
-      "Developing REST APIs with Node.js and TypeScript.",
+      "Building web application features with React, Next.js, Node.js and TypeScript.",
+      "Developing backend APIs and database integrations.",
     ],
   },
   {
@@ -26,7 +26,7 @@ export const experience: Experience[] = [
     ],
   },
   {
-    role: "Full Stack Developer",
+    role: "Full Stack Developer Intern",
     company: "Allainet",
     dates: "Aug – Sep 2026",
     bullets: [
@@ -37,7 +37,7 @@ export const experience: Experience[] = [
   {
     role: "Full Stack Developer",
     company: "Freelance",
-    dates: "2025 – Present",
+    dates: "Aug 2025 – May 2026",
     bullets: [
       "Built a car-rental web app with Next.js, TypeScript and Node.js.",
       "Developed an AI-powered voice recruiter agent with Vapi AI, Groq and Stripe.",
