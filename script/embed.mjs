@@ -6,11 +6,11 @@ import { existsSync, readFileSync, writeFileSync } from "node:fs";
 import { resolve } from "node:path";
 import { pathToFileURL } from "node:url";
 import { embedMany } from "ai";
-import { google } from "@ai-sdk/google";
+import { openai } from "@ai-sdk/openai";
 
 const root = resolve(import.meta.dirname, "..");
 const OUT = resolve(root, "src/data/vectors.json");
-const MODEL = "gemini-embedding-001";
+const MODEL = "text-embedding-3-small";
 const DIMENSIONS = 768; // smaller JSON, plenty for ~40 chunks
 
 const list = (items) => (items?.length ? items.map((i) => `- ${i}`).join("\n") : "");
@@ -91,21 +91,21 @@ if (previous?.hash === hash) {
   process.exit(0);
 }
 
-if (!process.env.GOOGLE_GENERATIVE_AI_API_KEY) {
+if (!process.env.OPENAI_API_KEY) {
   if (previous) {
-    console.warn("embed: GOOGLE_GENERATIVE_AI_API_KEY not set, keeping the existing (stale) src/data/vectors.json");
+    console.warn("embed: OPENAI_API_KEY not set, keeping the existing (stale) src/data/vectors.json");
   } else {
     // Lets the build pass; the chat route then answers "not available" until embeddings exist.
     writeFileSync(OUT, JSON.stringify({ model: MODEL, dimensions: DIMENSIONS, hash: "", chunks: [] }));
-    console.warn("embed: GOOGLE_GENERATIVE_AI_API_KEY not set, wrote an empty src/data/vectors.json");
+    console.warn("embed: OPENAI_API_KEY not set, wrote an empty src/data/vectors.json");
   }
   process.exit(0);
 }
 
 const { embeddings } = await embedMany({
-  model: google.embedding(MODEL),
+  model: openai.embedding(MODEL),
   values: chunks.map((c) => c.text),
-  providerOptions: { google: { taskType: "RETRIEVAL_DOCUMENT", outputDimensionality: DIMENSIONS } },
+  providerOptions: { openai: { dimensions: DIMENSIONS } },
 });
 
 const round = (v) => Math.round(v * 1e5) / 1e5;

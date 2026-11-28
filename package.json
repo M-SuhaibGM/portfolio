@@ -11,7 +11,7 @@
     "prebuild": "npm run embed"
   },
   "dependencies": {
-    "@ai-sdk/google": "^4.0.128",
+    "@ai-sdk/openai": "^4.0.125",
     "@heroicons/react": "^2.0.18",
     "@react-three/drei": "^9.122.0",
     "@react-three/fiber": "^8.18.0",

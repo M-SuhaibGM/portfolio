@@ -1,13 +1,13 @@
 import { embed, streamText } from "ai";
-import { google } from "@ai-sdk/google";
+import { openai } from "@ai-sdk/openai";
 import { Ratelimit } from "@upstash/ratelimit";
 import { Redis } from "@upstash/redis";
 import vectors from "@/data/vectors.json";
 
-// Keys come only from env: GOOGLE_GENERATIVE_AI_API_KEY, UPSTASH_REDIS_REST_URL, UPSTASH_REDIS_REST_TOKEN.
+// Keys come only from env: OPENAI_API_KEY, UPSTASH_REDIS_REST_URL, UPSTASH_REDIS_REST_TOKEN.
 export const runtime = "nodejs";
 
-const CHAT_MODEL = "gemini-2.5-flash-lite";
+const CHAT_MODEL = "gpt-4o-mini";
 const MAX_REPLY_TOKENS = 500;
 const TOP_K = 4;
 const MAX_QUESTION_CHARS = 500;
@@ -45,9 +45,9 @@ function cosine(a, b) {
 
 async function retrieve(query) {
   const { embedding } = await embed({
-    model: google.embedding(vectors.model),
+    model: openai.embedding(vectors.model),
     value: query,
-    providerOptions: { google: { taskType: "RETRIEVAL_QUERY", outputDimensionality: vectors.dimensions } },
+    providerOptions: { openai: { dimensions: vectors.dimensions } },
   });
   return vectors.chunks
     .map((chunk) => ({ chunk, score: cosine(embedding, chunk.embedding) }))
@@ -71,7 +71,7 @@ export async function POST(req) {
     return json({ error: "unavailable" }, 503);
   }
 
-  if (!process.env.GOOGLE_GENERATIVE_AI_API_KEY || !vectors.chunks.length) return json({ error: "unavailable" }, 503);
+  if (!process.env.OPENAI_API_KEY || !vectors.chunks.length) return json({ error: "unavailable" }, 503);
 
   // 2. Validate. Only plain user/assistant text is accepted, so a client cannot inject a system message.
   let body;
@@ -95,7 +95,7 @@ export async function POST(req) {
 
     // 4. Generate, streamed as plain text.
     const result = streamText({
-      model: google(CHAT_MODEL),
+      model: openai(CHAT_MODEL),
       instructions: `${SYSTEM}\n\nCONTEXT:\n${context}`,
       messages,
       maxOutputTokens: MAX_REPLY_TOKENS,
