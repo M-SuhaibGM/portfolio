@@ -1,8 +1,9 @@
 "use client";
 import Link from "next/link";
 import Image from "next/image";
+import { usePathname } from "next/navigation";
 import React, { useState, useEffect } from "react";
-import { motion, AnimatePresence, useReducedMotion } from "framer-motion";
+import { motion, useReducedMotion } from "framer-motion";
 import {
   HomeIcon,
   Bars3Icon,
@@ -16,8 +17,10 @@ import {
   BriefcaseIcon,
 } from "@heroicons/react/24/outline";
 import NavLink from "./NavLink";
+import { useLenis } from "./SmoothScroll";
+import { useFxStore } from "@/lib/store";
+import { useMediaQuery } from "@/lib/media";
 import MenuOverlay from "./MenuOverlay";
-import ThemeToggle from "./ThemeToggle";
 import Magnetic from "./Magnetic";
 
 // Order matches the on-page section order in page.jsx
@@ -36,9 +39,29 @@ const Navbar = () => {
   const [isVisible, setIsVisible] = useState(true);
   const [isScrolled, setIsScrolled] = useState(false);
   const [lastScrollY, setLastScrollY] = useState(0);
-  const [navbarOpen, setNavbarOpen] = useState(false);
+  const navbarOpen = useFxStore((s) => s.menuOpen); // shared with Background3D (particle ring)
+  const setNavbarOpen = (open) => useFxStore.setState({ menuOpen: open });
+  const lenis = useLenis();
+  const desktop = useMediaQuery("(min-width: 1024px)");
   const [hoveredIdx, setHoveredIdx] = useState(null);
   const reduceMotion = useReducedMotion();
+
+  // Section anchors live on the home page; from any other route (e.g. /projects/[slug]) link to "/#section".
+  const onHome = usePathname() === "/";
+  const links = onHome ? navLinks : navLinks.map((l) => ({ ...l, path: `/${l.path}` }));
+
+  // Open menu = locked page. Resizing up to the desktop nav closes it.
+  useEffect(() => {
+    if (desktop && navbarOpen) setNavbarOpen(false);
+    if (!navbarOpen) return;
+    document.documentElement.style.overflow = "hidden";
+    lenis?.stop();
+    return () => {
+      document.documentElement.style.overflow = "";
+      lenis?.start();
+    };
+  }, [navbarOpen, desktop, lenis]);
+  useEffect(() => () => setNavbarOpen(false), []);
 
   useEffect(() => {
     const handleScroll = () => {
@@ -57,11 +80,12 @@ const Navbar = () => {
   }, [lastScrollY]);
 
   return (
+    <>
     <motion.nav
       initial={{ y: -100, opacity: 0 }}
       animate={{ y: isVisible ? 0 : -100, opacity: isVisible ? 1 : 0 }}
       transition={{ duration: 0.35, ease: [0.16, 1, 0.3, 1] }}
-      className="fixed top-5 left-0 right-0 z-50 mx-auto w-[96%] sm:w-[94%] lg:w-[90%] xl:w-[84%] max-w-7xl"
+      className={`fixed top-5 left-0 right-0 ${navbarOpen ? "z-[60]" : "z-50"} mx-auto w-[96%] sm:w-[94%] lg:w-[90%] xl:w-[84%] max-w-7xl`}
     >
       <div className="relative group">
         <div
@@ -75,7 +99,7 @@ const Navbar = () => {
               : "bg-theme-bg/70 border-theme-border/60 shadow-[0_4px_16px_rgba(0,0,0,0.06)]"
             }`}
         >
-          <Link href="/" className="flex items-center gap-2.5 group/logo py-1">
+          <Link href="/" className="flex min-h-[44px] items-center gap-2.5 group/logo py-1">
             <div className="relative">
               <motion.div
                 animate={reduceMotion ? undefined : { rotate: 360 }}
@@ -95,7 +119,7 @@ const Navbar = () => {
                 Muhammad
                 <span className="text-theme-muted">Suhaib</span>
               </span>
-              <span className="text-[10px] text-theme-muted font-medium tracking-wider uppercase -mt-1 hidden sm:block">
+              <span className="text-[11px] text-theme-muted font-medium tracking-wider uppercase -mt-1 hidden sm:block">
                 Portfolio
               </span>
             </div>
@@ -103,7 +127,7 @@ const Navbar = () => {
 
           <div className="hidden lg:flex items-center gap-2">
             <ul className="flex items-center space-x-1" onMouseLeave={() => setHoveredIdx(null)}>
-              {navLinks.map((link, index) => (
+              {links.map((link, index) => (
                 <li
                   key={index}
                   className="relative px-2.5 xl:px-3.5 py-1.5"
@@ -123,20 +147,14 @@ const Navbar = () => {
                 </li>
               ))}
             </ul>
-
-            {/* Theme toggle — desktop */}
-            <div className="ml-1 pl-2 border-l border-theme-border/50">
-              <ThemeToggle />
-            </div>
           </div>
 
           <div className="lg:hidden flex items-center gap-2">
-            {/* Theme toggle — mobile */}
-            <ThemeToggle />
             <button
               onClick={() => setNavbarOpen(!navbarOpen)}
-              aria-label="Toggle Navigation"
-              className="p-2 rounded-full text-theme-subtext hover:text-theme-text hover:bg-theme-muted-bg/60 transition-all border border-theme-border/50 active:scale-90"
+              aria-label={navbarOpen ? "Close menu" : "Open menu"}
+              aria-expanded={navbarOpen}
+              className="flex h-11 w-11 items-center justify-center rounded-full text-theme-subtext hover:text-theme-text hover:bg-theme-muted-bg/60 transition-all border border-theme-border/50 active:scale-90"
             >
               {navbarOpen ? <XMarkIcon className="h-5 w-5" /> : <Bars3Icon className="h-5 w-5" />}
             </button>
@@ -144,22 +162,9 @@ const Navbar = () => {
         </div>
       </div>
 
-      <AnimatePresence>
-        {navbarOpen && (
-          <motion.div
-            initial={{ opacity: 0, scale: 0.95, y: -10 }}
-            animate={{ opacity: 1, scale: 1, y: 0 }}
-            exit={{ opacity: 0, scale: 0.95, y: -10 }}
-            transition={{ duration: 0.2, ease: "easeOut" }}
-            className="absolute top-16 left-0 right-0 p-2 lg:hidden"
-          >
-            <div className="bg-theme-bg/95 backdrop-blur-2xl border border-theme-border rounded-3xl p-5 shadow-[0_20px_60px_rgba(0,0,0,0.1)]">
-              <MenuOverlay links={navLinks} />
-            </div>
-          </motion.div>
-        )}
-      </AnimatePresence>
     </motion.nav>
+    <MenuOverlay links={links} open={navbarOpen} onClose={() => setNavbarOpen(false)} />
+    </>
   );
 };
 

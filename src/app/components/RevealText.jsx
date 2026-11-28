@@ -11,7 +11,7 @@ const cx = (...parts) => parts.filter(Boolean).join(" ") || undefined;
 // className is pushed down onto each word, so styles like `bg-clip-text` sit on the same
 // element that is animated (a transformed child inside a clipped parent can render blank).
 // Any other element (e.g. a motion.span with its own animation) is revealed whole.
-function tokenize(children, inheritedClass, out) {
+export function tokenize(children, inheritedClass, out) {
   Children.forEach(children, (child) => {
     if (child == null || typeof child === "boolean") return;
 

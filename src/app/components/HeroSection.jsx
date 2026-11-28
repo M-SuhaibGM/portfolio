@@ -1,12 +1,11 @@
 "use client";
 import React from "react";
-import dynamic from "next/dynamic";
 import Image from "next/image";
 import { motion, useReducedMotion } from "framer-motion";
 import Link from "next/link";
 import { TypeAnimation } from "react-type-animation";
-import useShow3D from "./useShow3D";
 import Magnetic from "./Magnetic";
+import RevealLines from "./RevealLines";
 import {
   MapPinIcon,
   ArrowDownTrayIcon,
@@ -45,12 +44,8 @@ const stats = [
   { value: "30+", label: "Projects Completed" },
 ];
 
-// WebGL blob behind the avatar. Client-only; the chunk is only fetched when rendered.
-const HeroScene = dynamic(() => import("./HeroScene"), { ssr: false });
-
 const HeroSection = () => {
   const reduceMotion = useReducedMotion();
-  const show3D = useShow3D();
   return (
     <div className="relative py-12 md:py-20 lg:py-28 xl:py-32 overflow-hidden w-full">
       {/* Warm Ambient Glows */}
@@ -74,7 +69,7 @@ const HeroSection = () => {
               <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-theme-accent opacity-50" />
               <span className="relative inline-flex rounded-full h-2 w-2 bg-theme-accent" />
             </span>
-            <span className="text-theme-subtext text-[10px] font-black uppercase tracking-[0.2em]">
+            <span className="text-theme-subtext text-[11px] font-black uppercase tracking-[0.2em]">
               Available for Work
             </span>
           </div>
@@ -94,11 +89,11 @@ const HeroSection = () => {
           </h1>
 
           {/* Paragraph */}
-          <p className=" text-theme-muted text-base md:text-lg max-w-xl mb-3 leading-relaxed">
+          <RevealLines className="text-theme-muted text-base md:text-lg max-w-xl mb-3 leading-relaxed">
             I build fast, responsive, and scalable web applications using
             React, Next.js, and AWS — turning ideas into products that
             actually ship.
-          </p>
+          </RevealLines>
 
           {/* Typing animation */}
           <div className="flex items-center gap-2 mb-4 text-base md:text-xl font-bold min-h-[32px]">
@@ -176,9 +171,6 @@ const HeroSection = () => {
 
             <div className="relative flex items-center justify-center w-[75%] sm:w-[70%] lg:w-[85%] xl:w-[80%] aspect-square">
 
-              {/* 3D blob (md+ and no reduced motion); sits behind the avatar */}
-              {show3D && <HeroScene />}
-
               {/* Soft pulsing glow */}
               <div className="absolute inset-0 -z-10 flex items-center justify-center">
                 <div className="absolute inset-0 rounded-full bg-gradient-to-r from-theme-muted/20 via-theme-muted-bg/15 to-theme-accent/10 blur-2xl animate-warm-pulse" />
@@ -234,7 +226,7 @@ const HeroSection = () => {
                 <span className={`flex items-center justify-center w-5 h-5 sm:w-6 sm:h-6 rounded-full bg-gradient-to-br ${color}`}>
                   <Icon className="w-2.5 h-2.5 sm:w-3 sm:h-3 text-theme-subtext" />
                 </span>
-                <span className="text-theme-subtext text-[9px] sm:text-[10px] font-bold whitespace-nowrap pr-0.5 group-hover:text-theme-text transition-all duration-300">
+                <span className="text-theme-subtext text-[11px] sm:text-[11px] font-bold whitespace-nowrap pr-0.5 group-hover:text-theme-text transition-all duration-300">
                   {label}
                 </span>
               </motion.div>

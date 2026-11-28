@@ -10,7 +10,10 @@ import {
   useSpring,
 } from "framer-motion";
 import GithubIcon from "../../../public/github-icon.svg";
+import splitLabel from "./splitLabel";
+import Magnetic from "./Magnetic";
 import {
+  ArrowRightIcon,
   ArrowTopRightOnSquareIcon,
   CheckBadgeIcon,
   TrophyIcon,
@@ -22,13 +25,9 @@ const TECH_PREVIEW_COUNT = 8;
 const TILT_MAX_DEG = 8;
 const TILT_SPRING = { stiffness: 200, damping: 20, mass: 0.5 };
 
-const splitLabel = (str) => {
-  const match = str.match(/^([^:]{2,40}):\s+(.+)$/);
-  return match ? { label: match[1], text: match[2] } : { label: null, text: str };
-};
-
 const ProjectCard = ({ project, index }) => {
   const {
+    slug,
     title,
     description,
     role,
@@ -38,8 +37,12 @@ const ProjectCard = ({ project, index }) => {
     tech = [],
     features = [],
     achievements = [],
-    challenges = [],
+    challenges: rawChallenges = [],
   } = project;
+
+  // Challenges may be plain strings or { challenge, solution }; the card tab shows one line each.
+  const challenges = rawChallenges.map((c) => (typeof c === "string" ? c : `${c.challenge}: ${c.solution}`));
+  const caseStudyHref = `/projects/${slug}`;
 
   const reduceMotion = useReducedMotion();
 
@@ -167,29 +170,27 @@ const ProjectCard = ({ project, index }) => {
           transition={{ duration: 0.5 }}
         />
 
-        {hasLive && (
-          <motion.div
-            className="absolute inset-0 flex items-center justify-center opacity-0 group-hover:opacity-100 group-focus-visible:opacity-100 transition-opacity duration-300"
-            initial={{ scale: 0.8 }}
-            whileHover={{ scale: 1 }}
-            transition={{ duration: 0.3 }}
+        <motion.div
+          className="absolute inset-0 flex items-center justify-center opacity-0 group-hover:opacity-100 group-focus-visible:opacity-100 transition-opacity duration-300"
+          initial={{ scale: 0.8 }}
+          whileHover={{ scale: 1 }}
+          transition={{ duration: 0.3 }}
+        >
+          <motion.span
+            className="bg-theme-accent text-white px-8 py-4 rounded-full font-black text-sm shadow-2xl backdrop-blur-sm"
+            animate={reduceMotion ? undefined : { y: [0, -8, 0] }}
+            transition={reduceMotion ? undefined : { duration: 2, repeat: Infinity }}
           >
-            <motion.span
-              className="bg-theme-accent text-white px-8 py-4 rounded-full font-black text-sm shadow-2xl backdrop-blur-sm"
-              animate={reduceMotion ? undefined : { y: [0, -8, 0] }}
-              transition={reduceMotion ? undefined : { duration: 2, repeat: Infinity }}
-            >
-              VIEW LIVE
-            </motion.span>
-          </motion.div>
-        )}
+            READ CASE STUDY
+          </motion.span>
+        </motion.div>
       </div>
     </motion.div>
     </div>
   );
 
   return (
-    <article className="relative mb-32 lg:mb-48" aria-labelledby={`project-${project.id}-title`}>
+    <article className="relative mb-32 lg:mb-48" aria-labelledby={`project-${slug}-title`}>
       <motion.div
         initial={reduceMotion ? false : { opacity: 0, y: 40 }}
         whileInView={{ opacity: 1, y: 0 }}
@@ -198,19 +199,13 @@ const ProjectCard = ({ project, index }) => {
         className={`flex flex-col ${isEven ? "md:flex-row" : "md:flex-row-reverse"} gap-10 lg:gap-24 items-start`}
       >
         <div className="w-full md:w-1/2">
-          {hasLive ? (
-            <Link
-              href={previewUrl}
-              target="_blank"
-              rel="noopener noreferrer"
-              aria-label={`View ${title} live`}
-              className="block rounded-[2rem] focus:outline-none focus-visible:ring-4 focus-visible:ring-theme-border-h/50"
-            >
-              {Thumbnail}
-            </Link>
-          ) : (
-            Thumbnail
-          )}
+          <Link
+            href={caseStudyHref}
+            aria-label={`Read the ${title} case study`}
+            className="block rounded-[2rem] focus:outline-none focus-visible:ring-4 focus-visible:ring-theme-border-h/50"
+          >
+            {Thumbnail}
+          </Link>
         </div>
 
         <div className="w-full md:w-1/2 py-4">
@@ -225,7 +220,7 @@ const ProjectCard = ({ project, index }) => {
             >
               <motion.span
                 whileHover={{ scale: 1.05, boxShadow: `0 0 20px rgb(var(--theme-muted) / 0.3)` }}
-                className="px-5 py-2 rounded-full bg-gradient-to-r from-theme-muted-bg/40 to-theme-muted/20 text-theme-subtext text-[10px] font-black uppercase tracking-[0.2em] border border-theme-border-h/40 backdrop-blur-sm transition-all"
+                className="px-5 py-2 rounded-full bg-gradient-to-r from-theme-muted-bg/40 to-theme-muted/20 text-theme-subtext text-[11px] font-black uppercase tracking-[0.2em] border border-theme-border-h/40 backdrop-blur-sm transition-all"
               >
                 {role}
               </motion.span>
@@ -274,7 +269,7 @@ const ProjectCard = ({ project, index }) => {
               viewport={{ once: true }}
             >
               <h3
-                id={`project-${project.id}-title`}
+                id={`project-${slug}-title`}
                 className="text-3xl lg:text-4xl font-black text-theme-text tracking-tighter leading-tight"
               >
                 {title}
@@ -331,6 +326,16 @@ const ProjectCard = ({ project, index }) => {
                 )}
               </ul>
             </motion.div>
+
+            <Magnetic className="w-fit">
+              <Link
+                href={caseStudyHref}
+                className="group/cs inline-flex items-center gap-2 px-6 py-3 rounded-full bg-theme-accent text-white text-xs font-black uppercase tracking-widest shadow-lg hover:shadow-xl transition-shadow focus:outline-none focus-visible:ring-4 focus-visible:ring-theme-border-h/50"
+              >
+                Read case study
+                <ArrowRightIcon className="w-4 h-4 transition-transform group-hover/cs:translate-x-1" />
+              </Link>
+            </Magnetic>
           </div>
         </div>
       </motion.div>
@@ -370,7 +375,7 @@ const ProjectCard = ({ project, index }) => {
                 <span className="relative flex items-center gap-2">
                   {t.label}
                   <motion.span
-                    className="bg-white/30 px-2 rounded-full text-[10px]"
+                    className="bg-white/30 px-2 rounded-full text-[11px]"
                     initial={false}
                     animate={{ scale: t.id === current.id ? 1 : 0.8 }}
                   >

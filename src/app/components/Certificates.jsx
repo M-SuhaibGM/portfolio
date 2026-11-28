@@ -2,8 +2,9 @@
 import React, { useState } from "react";
 import Image from "next/image";
 import { motion, AnimatePresence } from "framer-motion";
-import { AcademicCapIcon, XMarkIcon, MagnifyingGlassPlusIcon } from "@heroicons/react/24/outline";
+import { XMarkIcon, MagnifyingGlassPlusIcon } from "@heroicons/react/24/outline";
 import RevealText from "./RevealText";
+import SectionLabel from "./SectionLabel";
 
 const certs = [
   { id: 1, title: 'Intership Certificate', provider: 'Software House', thumbnail: '/pic1.jpg' },
@@ -20,10 +21,7 @@ const CertificatesSection = () => {
   return (
     <div className="py-20 px-4">
       <div className="flex flex-col items-center mb-12">
-        <div className="flex items-center gap-2 mb-4">
-          <AcademicCapIcon className="w-6 h-6 text-theme-muted" />
-          <span className="text-sm font-bold uppercase tracking-widest text-theme-muted">Achievements</span>
-        </div>
+        <SectionLabel index="06" title="Certificates" className="mb-4" />
         <RevealText
           as="h2"
           className="text-4xl md:text-5xl font-black text-theme-text tracking-tighter text-center"
@@ -39,7 +37,7 @@ const CertificatesSection = () => {
             key={cert.id}
             whileHover={{ y: -5 }}
             onClick={() => setSelectedCert(cert)}
-            className="group cursor-pointer relative rounded-2xl overflow-hidden bg-theme-bg border border-theme-border shadow-sm hover:shadow-[0_12px_40px_rgb(var(--theme-accent)/0.10)] hover:border-theme-border-h transition-all"
+            className="group cursor-pointer relative rounded-2xl overflow-hidden bg-theme-surface/30 backdrop-blur-[6px] border border-white/15 dark:border-white/10 shadow-sm hover:shadow-[0_12px_40px_rgb(var(--theme-accent)/0.10)] hover:border-theme-border-h transition-all"
           >
             <div className="relative h-48 w-full overflow-hidden">
               <Image
@@ -47,14 +45,14 @@ const CertificatesSection = () => {
                 alt={cert.title}
                 fill
                 sizes="(min-width: 1024px) 33vw, (min-width: 768px) 50vw, 100vw"
-                className="object-cover transition-transform duration-500 group-hover:scale-110"
+                className="object-cover opacity-60 transition duration-500 group-hover:scale-110 group-hover:opacity-90"
               />
               <div className="absolute inset-0 bg-black/40 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center">
                 <MagnifyingGlassPlusIcon className="w-10 h-10 text-white" />
               </div>
             </div>
 
-            <div className="p-4 bg-theme-bg">
+            <div className="p-4">
               <h3 className="font-bold text-theme-text truncate">{cert.title}</h3>
               <p className="text-xs text-theme-muted mt-1">{cert.provider}</p>
             </div>

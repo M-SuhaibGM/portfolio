@@ -12,7 +12,7 @@ const TabButton = ({ active, selectTab, children }) => {
     : "text-theme-muted";
 
   return (
-    <button onClick={selectTab}>
+    <button onClick={selectTab} className="min-h-[44px] pt-2 text-left">
       <p className={`mr-3 font-semibold hover:text-theme-subtext dark:hover:text-theme-text transition-colors ${buttonClasses}`}>
         {children}
       </p>

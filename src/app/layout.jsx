@@ -3,11 +3,13 @@ import './globals.css'
 import { ThemeProvider } from "./components/ThemeProvider";
 import SmoothScroll from "./components/SmoothScroll";
 import CustomCursor from "./components/CustomCursor";
+import Preloader from "./components/Preloader";
+import AskSuhaib from "./components/AskSuhaib";
 // const inter = Inter({ subsets: ['latin'] })
 
 export const metadata = {
-  // Resolves the relative OG/Twitter image URLs below. Placeholder domain until the real one exists.
-  metadataBase: new URL(process.env.NEXT_PUBLIC_SITE_URL || 'https://portfolio.com'),
+  // Resolves relative metadata URLs. The OG/Twitter images are the static opengraph-image.png / twitter-image.png.
+  metadataBase: new URL('https://msuhaibgm.vercel.app'),
   title: 'Muhammad Suhaib | Full Stack Web Developer',
   description: 'Full stack web developer specializing in React, Node.js, and modern web technologies. Explore my portfolio and projects.',
   keywords: ['web developer', 'full stack developer', 'React', 'Node.js', 'JavaScript', 'portfolio'],
@@ -15,26 +17,19 @@ export const metadata = {
   openGraph: {
     title: 'Muhammad Suhaib | Full Stack Web Developer',
     description: 'Full stack web developer specializing in React, Node.js, and modern web technologies. Explore my portfolio and projects.',
-    url: 'https://portfolio.com',
+    url: 'https://msuhaibgm.vercel.app',
     siteName: 'Muhammad Suhaib Portfolio',
-    images: [
-      {
-        url: '/images/og-image.png',
-        width: 1200,
-        height: 630,
-        alt: 'Muhammad Suhaib Portfolio',
-      },
-    ],
     type: 'website',
   },
   twitter: {
     card: 'summary_large_image',
     title: 'Muhammad Suhaib | Full Stack Web Developer',
     description: 'Full stack web developer specializing in React, Node.js, and modern web technologies.',
-    images: ['/images/og-image.png'],
   },
+  themeColor: '#181615',
+  icons: { apple: '/icons/apple-touch-icon.png' },
   robots: 'index, follow',
-  canonical: 'https://portfolio.com',
+  alternates: { canonical: 'https://msuhaibgm.vercel.app' },
 }
 
 export default function RootLayout({ children }) {
@@ -42,13 +37,18 @@ export default function RootLayout({ children }) {
     '@context': 'https://schema.org',
     '@type': 'Person',
     name: 'Muhammad Suhaib',
-    url: 'https://portfolio.com',
+    url: 'https://msuhaibgm.vercel.app',
+    image: 'https://msuhaibgm.vercel.app/images/mypic.jpeg',
     jobTitle: 'Full Stack Web Developer',
     description: 'Full stack web developer specializing in React, Node.js, and modern web technologies',
+    address: {
+      '@type': 'PostalAddress',
+      addressLocality: 'Islamabad',
+      addressCountry: 'PK',
+    },
     sameAs: [
-      'https://twitter.com',
-      'https://github.com',
-      'https://linkedin.com',
+      'https://github.com/M-SuhaibGM',
+      'https://www.linkedin.com/in/muhammad-suhaib-811452326/',
     ],
   }
 
@@ -61,8 +61,12 @@ export default function RootLayout({ children }) {
         />
       </head>
       <body>
-        <ThemeProvider attribute="class" defaultTheme="light" enableSystem>
-          <SmoothScroll>{children}</SmoothScroll>
+        <ThemeProvider attribute="class" defaultTheme="dark" forcedTheme="dark" enableSystem={false}>
+          <Preloader />
+          <SmoothScroll>
+            {children}
+            <AskSuhaib />
+          </SmoothScroll>
           <CustomCursor />
         </ThemeProvider>
       </body>

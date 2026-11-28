@@ -12,13 +12,13 @@ const Footer = () => {
   };
 
   return (
-    <footer className="relative mt-20 border-t border-theme-border bg-theme-surface transition-colors duration-300">
+    <footer className="relative mt-20 border-t border-theme-border bg-theme-surface/60 backdrop-blur-md transition-colors duration-300">
       <div className="container mx-auto px-6 pt-16 pb-8">
         <div className="grid grid-cols-1 md:grid-cols-3 gap-12 mb-12">
 
           {/* Brand */}
           <div className="flex flex-col space-y-4">
-            <Link href="/" className="text-2xl font-black tracking-tighter text-theme-subtext dark:text-theme-text">
+            <Link href="/" className="flex min-h-[44px] items-center text-2xl font-black tracking-tighter text-theme-subtext dark:text-theme-text">
               Muhammad <span className="text-theme-muted">Suhaib</span>
             </Link>
             <p className="text-theme-muted max-w-xs leading-relaxed">
@@ -40,7 +40,7 @@ const Footer = () => {
                     href={link.href}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="block text-theme-muted hover:text-theme-subtext dark:hover:text-theme-text transition-colors"
+                    className="flex min-h-[44px] items-center text-theme-muted hover:text-theme-subtext dark:hover:text-theme-text transition-colors"
                   >
                     {link.name}
                   </a>
@@ -55,7 +55,7 @@ const Footer = () => {
             <div className="space-y-3">
               <a
                 href="mailto:mmsohaib617@gmail.com"
-                className="flex items-center gap-3 text-theme-muted hover:text-theme-subtext dark:hover:text-theme-text transition-colors"
+                className="flex min-h-[44px] items-center gap-3 text-theme-muted hover:text-theme-subtext dark:hover:text-theme-text transition-colors"
               >
                 <EnvelopeIcon className="w-5 h-5" />
                 <span>mmsohaib617@gmail.com</span>

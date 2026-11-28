@@ -2,6 +2,9 @@ export const projectsData = [
   {
     id: 1,
     title: "AI-Powered Voice Recruiter Agent",
+    slug: "ai-voice-recruiter",
+    problem:
+      "First-round HR screening is repetitive and slow, and remote interviews are easy to cheat on. This project automates screening with a multilingual voice interviewer, watches for cheating during the call, and turns each conversation into structured feedback a recruiter can act on.",
     description: "An advanced full-stack autonomous AI Voice Recruiter that automates HR screening with real-time multilingual voice interviews, anti-cheat monitoring, and AI-generated candidate feedback using Vapi AI, OpenAI, and Groq.",
     role: "Full Stack Developer & System Architect",
     image: "/images/projects/ai.png",
@@ -39,16 +42,34 @@ export const projectsData = [
       "Engineered pre-interview device checks with waveform analysis and face detection"
     ],
     challenges: [
-      "Resolved TiDB JSON serialization issues with raw SQL queries and CAST operations",
-      "Managed complex WebSocket lifecycle for Vapi AI with proper error recovery",
-      "Prevented duplicate payments with database-level idempotency and atomic transactions",
-      "Built multi-model LLM fallback system for reliable feedback generation",
-      "Solved race conditions in payment verification with ref-based guard locks"
+      {
+        challenge: "TiDB JSON serialization issues",
+        solution: "Used raw SQL queries with CAST operations.",
+      },
+      {
+        challenge: "Vapi AI WebSocket lifecycle",
+        solution: "Managed the connection lifecycle with proper error recovery.",
+      },
+      {
+        challenge: "Duplicate payments",
+        solution: "Added database-level idempotency and atomic transactions.",
+      },
+      {
+        challenge: "Unreliable LLM feedback",
+        solution: "Built a multi-model LLM fallback system for reliable feedback generation.",
+      },
+      {
+        challenge: "Payment verification race conditions",
+        solution: "Guarded verification with ref-based locks.",
+      },
     ]
   },
   {
     id: 1,
     title: "ClickUp Clone — Project Management SaaS",
+    slug: "clickup-clone",
+    problem:
+      "Project-management tools have to keep many users, roles and tasks in sync at once. This app rebuilds the core of that problem: multi-tenant workspaces, role-based access, real-time updates and a full audit trail of everything that happens.",
     description:
       "A production-grade, multi-tenant project management app inspired by ClickUp. Real-time collaboration, role-based access, drag-and-drop Kanban boards, file uploads, email notifications, and a full audit log.",
     role: "Full Stack Developer",
@@ -92,6 +113,9 @@ export const projectsData = [
   {
     id: 3, // or your preferred sequence ID
     title: "Ludo: Real-time Multiplayer Game",
+    slug: "ludo-multiplayer",
+    problem:
+      "Getting friends into the same online Ludo game shouldn't need accounts or installs. Players share a 6-character room code and play in real time from any device, or play alone against computer opponents.",
     description: "An online Ludo game where friends play together in real time from any device, or play alone against computer opponents. No account needed, just share a room code.",
     role: "Full Stack Developer",
     image: "/images/projects/ludo.png",
@@ -126,6 +150,9 @@ export const projectsData = [
   {
     id: 2, // or your preferred sequence ID
     title: "LMS Pro: Learning Management System",
+    slug: "lms-pro",
+    problem:
+      "Instructors who teach online need one place to build, publish and sell courses, and to see how they are performing. LMS Pro covers that loop: course and chapter authoring, Stripe checkout for students, progress tracking and sales analytics.",
     description: "A comprehensive educational platform allowing instructors to create, publish, and sell courses with integrated progress tracking and sales analytics.",
     role: "Full Stack Developer",
     image: "/images/projects/lms.png",
@@ -158,6 +185,9 @@ export const projectsData = [
   }, {
     id: 3,
     title: "Messenger: Real-Time Chat Experience",
+    slug: "messenger-chat",
+    problem:
+      "A chat app has to deliver messages instantly and show who is online, in both one-to-one and group conversations. Messenger tackles real-time delivery, presence tracking and media sharing.",
     description: "A high-performance communication platform enabling seamless instant messaging, group dynamics, and live presence tracking.",
     role: "Full Stack Developer",
     image: "/images/projects/messanger.png",
@@ -191,6 +221,9 @@ export const projectsData = [
   }, {
     id: 12,
     title: "Graphix: AI-Powered Canva Clone",
+    slug: "graphix-canva-clone",
+    problem:
+      "Graphix brings a Canva-style canvas editor to the browser, with AI image generation and cloud asset storage, so designs can be created, saved and revisited from any device.",
     description: "A sophisticated graphic design suite featuring a full-featured canvas editor, AI image generation, and cloud-based asset management.",
     role: "Full Stack Developer",
     image: "/images/projects/canva.png",
@@ -223,6 +256,9 @@ export const projectsData = [
   }, {
     id: 4,
     title: "Taskify: Organizational Management Suite",
+    slug: "taskify",
+    problem:
+      "Teams need to organise work across organisations and know who changed what. Taskify provides organisation workspaces, drag-and-drop boards and an activity log of every create, update and delete.",
     description: "A high-end task management system featuring dynamic organizational workspaces, real-time activity tracking, and drag-and-drop workflow automation.",
     role: "Full Stack Developer",
     image: "/images/projects/trelo.png",
@@ -256,6 +292,9 @@ export const projectsData = [
   {
     id: 5,
     title: "Spotify 2.0: Personal Music Hub",
+    slug: "spotify-clone",
+    problem:
+      "Spotify 2.0 explores what a personal music hub needs: uploading and organising your own songs, and a responsive player with seek controls and persistent playback.",
     description: "A high-fidelity music streaming clone featuring local library management and a sleek, interactive audio player interface.",
     role: "Full Stack Developer",
     image: "/images/projects/spotify.png",
@@ -278,6 +317,9 @@ export const projectsData = [
   {
     id: 6, // or appropriate number based on your projects array
     title: "AI-Powered Presentation Generator",
+    slug: "ai-presentation-generator",
+    problem:
+      "Turning rough notes into a presentation is slow manual work, and an LLM call can take 10-15 seconds, longer than a request can safely wait. This project converts prompts and meeting notes into structured slide decks using background jobs and validated LLM output.",
     description: "An intelligent presentation generator that converts complex text prompts and meeting notes into fully structured slide decks in seconds using event-driven architecture and LLM orchestration.",
     role: "Full Stack Developer & System Architect",
     image: "/images/projects/ppt-to-text.jpg", // Update with your image path
@@ -310,90 +352,23 @@ export const projectsData = [
       "Designed a scalable schema with Prisma ORM to manage generation jobs, status tracking, and error handling across distributed systems"
     ],
     challenges: [
-      "Managed non-deterministic LLM outputs by combining Vercel AI SDK's json_object mode with custom regex sanitization for markdown stripping",
-      "Overcame HTTP timeout limitations by implementing Inngest background workers for reliable long-running task processing",
-      "Ensured zero-layout-shift experience by pre-seeding TanStack Query with server-fetched initial data and polling updates",
-      "Addressed edge cases in prompt parsing and output validation to ensure consistent presentation structure across varied inputs"
+      {
+        challenge: "Non-deterministic LLM outputs",
+        solution: "Combined the Vercel AI SDK's json_object mode with custom regex sanitization for markdown stripping.",
+      },
+      {
+        challenge: "HTTP timeouts on long LLM calls",
+        solution: "Moved the work to Inngest background workers for reliable long-running processing.",
+      },
+      {
+        challenge: "Layout shift while generating",
+        solution: "Pre-seeded TanStack Query with server-fetched initial data and polling updates.",
+      },
+      {
+        challenge: "Prompt parsing edge cases",
+        solution: "Handled edge cases in prompt parsing and output validation to keep the slide structure consistent across varied inputs.",
+      },
     ]
   },
 
-];
-export const EXPERIENCE_DATA = [
-  {
-    company: "Arzen Incorporation",
-    location: "Lahore, Pakistan",
-    role: "Full Stack Developer Intern",
-    duration: "Nov 2026 – Present",
-    description: "Working as a full-stack development intern, contributing to web applications built with Next.js, React and Node.js.",
-    achievements: [
-      "Building responsive, production-ready interfaces with Next.js and React.",
-      "Developing REST APIs with Node.js and TypeScript.",
-      "Collaborating with the team on scalable features and clean, maintainable code.",
-    ],
-    tech: ["Next.js", "React", "Node.js", "TypeScript", "Tailwind CSS"],
-  },
-  {
-    company: "Naviquis",
-    location: "Islamabad, Pakistan",
-    role: "Full Stack Developer Intern",
-    duration: "Oct 2026",
-    description: "Full-stack development internship, working across React/Next.js frontends and Node.js backends.",
-    achievements: [
-      "Built responsive interfaces with React and Next.js.",
-      "Developed REST APIs with Node.js and Express.",
-      "Worked with PostgreSQL/MongoDB and Prisma for data modelling.",
-    ],
-    tech: ["Next.js", "React", "Node.js", "TypeScript", "PostgreSQL", "Tailwind CSS"],
-  },
-  {
-    company: "Allainet",
-    location: "Rawalpindi, Pakistan",
-    role: "Full Stack Developer",
-    duration: "Aug – Sep 2026",
-    description: "Built and shipped scalable backend and frontend features across the stack, from NestJS APIs and Next.js interfaces to containerized deployments on AWS with automated CI/CD pipelines.",
-    achievements: [
-      "Developed modular, maintainable REST APIs with NestJS, PostgreSQL and Prisma.",
-      "Containerized applications with Docker for consistent development, testing and production environments.",
-      "Set up CI/CD pipelines to automate testing, builds and deployments.",
-      "Deployed and managed applications on AWS cloud infrastructure.",
-      "Built responsive Next.js frontends integrated with secure authentication and role-based access control.",
-    ],
-    tech: [
-      "Next.js",
-      "NestJS",
-      "TypeScript",
-      "Prisma",
-      "PostgreSQL",
-      "Docker",
-      "CI/CD",
-      "AWS",
-      "Tailwind CSS",
-    ],
-  },
-  {
-    company: "Freelance",
-    location: "Remote",
-    role: "Full Stack Developer",
-    duration: "2025 – Present",
-    description: "Delivered full-stack web applications for clients — business websites, dashboards and booking systems built with Next.js, React and Node.js.",
-    achievements: [
-      "Built a car-rental web app with Next.js, TypeScript and Node.js.",
-      "Developed an AI-powered voice recruiter agent with Vapi AI, Groq and Stripe.",
-      "Built a real-time multiplayer Ludo game with Socket.IO.",
-    ],
-    tech: ["Next.js", "React", "Node.js", "TypeScript", "Socket.IO", "Stripe", "Tailwind CSS"],
-  },
-  {
-    company: "NIT-SERVICES",
-    location: "Lahore, Pakistan",
-    role: "Full Stack Development",
-    duration: "2025",
-    description: "Contributed to high-performance web solutions and collaborated with senior developers to implement scalable features.",
-    achievements: [
-      "Mastered production-grade Next.js workflows and server-side rendering strategies.",
-      "Optimized database queries and schema designs using Prisma and PostgreSQL.",
-      "Integrated secure authentication systems and role-based access control.",
-    ],
-    tech: ["Next.js", "Prisma", "PostgreSQL", "Tailwind CSS", "TypeScript"],
-  },
 ];

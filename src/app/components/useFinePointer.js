@@ -1,21 +1,11 @@
-import { useEffect, useState } from "react";
+import { useDevice } from "@/lib/useDevice";
+import { REDUCED_MOTION_QUERY, useMediaQuery } from "@/lib/media";
 
 // True only for devices with a real hovering pointer (mouse/trackpad) and no reduced-motion
-// preference. Starts false so SSR, touch devices and reduced-motion users never get the
+// preference. False on SSR, touch devices and for reduced-motion users, so they never get the
 // cursor/magnetic effects.
 export default function useFinePointer() {
-  const [on, setOn] = useState(false);
-  useEffect(() => {
-    const fine = window.matchMedia("(hover: hover) and (pointer: fine)");
-    const reduced = window.matchMedia("(prefers-reduced-motion: reduce)");
-    const update = () => setOn(fine.matches && !reduced.matches);
-    update();
-    fine.addEventListener("change", update);
-    reduced.addEventListener("change", update);
-    return () => {
-      fine.removeEventListener("change", update);
-      reduced.removeEventListener("change", update);
-    };
-  }, []);
-  return on;
+  const { finePointer } = useDevice();
+  const reduced = useMediaQuery(REDUCED_MOTION_QUERY);
+  return finePointer && !reduced;
 }

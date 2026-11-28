@@ -1,10 +1,11 @@
 "use client";
 import React from "react";
+import SectionLabel from "./SectionLabel";
+import RevealLines from "./RevealLines";
 import { motion, useReducedMotion } from "framer-motion";
 import {
   Rocket,
   Globe2,
-  Sparkles,
   Award,
   TrendingUp,
   Zap,
@@ -61,7 +62,7 @@ export default function AchievementsSection({ className = "" }) {
   const reduceMotion = useReducedMotion();
   return (
     <div
-      className={`w-full bg-gradient-to-b from-theme-surface via-theme-bg to-theme-surface text-theme-text px-4 py-24 sm:px-10 lg:px-16 relative overflow-hidden rounded-3xl ${className}`}
+      className={`w-full bg-gradient-to-b from-theme-surface/60 via-theme-bg/50 to-theme-surface/60 backdrop-blur-md text-theme-text px-4 py-24 sm:px-10 lg:px-16 relative overflow-hidden rounded-3xl ${className}`}
     >
       {/* Warm Background Elements */}
       <div className="absolute inset-0 overflow-hidden pointer-events-none">
@@ -89,19 +90,14 @@ export default function AchievementsSection({ className = "" }) {
           transition={{ duration: 0.6 }}
           className="mb-16 text-center"
         >
-          <div className="inline-flex items-center gap-3 px-4 py-2 rounded-full bg-theme-muted-bg/50 dark:bg-theme-muted/10 border border-theme-border-h/30 mb-6">
-            <Sparkles className="w-4 h-4 text-theme-muted" />
-            <span className="text-sm font-medium text-theme-subtext dark:text-theme-muted tracking-wide">
-              Key Achievements
-            </span>
-          </div>
+          <SectionLabel index="05" title="Achievements" className="mb-6" />
 
           <h2 className="text-4xl sm:text-5xl font-bold bg-gradient-to-r from-theme-accent via-theme-muted to-theme-accent dark:from-white dark:via-theme-muted dark:to-white bg-clip-text text-transparent">
             Impact &amp; Milestones
           </h2>
-          <p className="mt-4 text-lg text-theme-muted max-w-2xl mx-auto">
+          <RevealLines className="mt-4 text-lg text-theme-muted max-w-2xl mx-auto">
             A track record of delivering exceptional results across products, performance, and people
-          </p>
+          </RevealLines>
         </motion.div>
 
         {/* Achievement Cards */}
@@ -125,7 +121,7 @@ export default function AchievementsSection({ className = "" }) {
                 <div className={`absolute -inset-0.5 bg-gradient-to-r ${item.color} rounded-2xl blur-xl opacity-0 group-hover:opacity-20 transition-opacity duration-500`} />
 
                 {/* Card */}
-                <div className={`relative bg-theme-bg dark:bg-gradient-to-br dark:from-theme-surface/80 dark:to-theme-bg/80 backdrop-blur-sm border ${item.borderColor} rounded-2xl p-6 h-full transition-all duration-300 shadow-[0_4px_20px_rgb(var(--theme-accent)/0.04)] group-hover:shadow-[0_16px_48px_rgb(var(--theme-accent)/0.10)]`}>
+                <div className={`relative bg-gradient-to-br from-white/[0.10] to-white/[0.03] backdrop-blur-xl backdrop-saturate-150 border border-white/15 dark:border-white/10 rounded-2xl p-6 h-full transition-all duration-300 shadow-[inset_0_1px_0_rgb(255_255_255/0.18),0_8px_32px_rgb(0_0_0/0.25)] group-hover:border-white/25 group-hover:shadow-[inset_0_1px_0_rgb(255_255_255/0.25),0_16px_48px_rgb(var(--theme-accent)/0.15)]`}>
                   {/* Floating Icon */}
                   <motion.div
                     variants={floatVariants}
@@ -180,7 +176,7 @@ export default function AchievementsSection({ className = "" }) {
                     <div className="absolute top-4 right-4">
                       <div className="flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-theme-muted-bg/40 dark:bg-theme-muted/10 border border-theme-border-h/30">
                         <Zap className="w-3 h-3 text-theme-muted" />
-                        <span className="text-[10px] font-medium text-theme-subtext dark:text-theme-muted">
+                        <span className="text-[11px] font-medium text-theme-subtext dark:text-theme-muted">
                           {item.impact}
                         </span>
                       </div>
@@ -211,7 +207,7 @@ export default function AchievementsSection({ className = "" }) {
           transition={{ duration: 0.6, delay: 0.4 }}
           className="mt-16 text-center"
         >
-          <div className="inline-flex items-center gap-4 px-6 py-3 rounded-full bg-theme-muted-bg/30 dark:bg-theme-muted/5 border border-theme-border-h/20 hover:bg-theme-muted-bg/50 dark:hover:bg-theme-muted/10 transition-all duration-300 group cursor-pointer">
+          <div className="inline-flex items-center gap-4 px-6 py-3 rounded-full bg-white/[0.06] backdrop-blur-xl border border-white/15 shadow-[inset_0_1px_0_rgb(255_255_255/0.15)] hover:bg-white/[0.10] transition-all duration-300 group cursor-pointer">
             <Award className="w-5 h-5 text-theme-muted group-hover:scale-110 transition-transform" />
             <span className="text-sm text-theme-subtext dark:text-theme-subtext">
               View Complete Portfolio
