@@ -1,7 +1,17 @@
 /** @type {import('tailwindcss').Config} */
-const colors = require("tailwindcss/colors");
+const allColors = require("tailwindcss/colors");
+
+// tailwindcss/colors exports deprecated aliases as getters that log a warning when read.
+// Copy only the live palettes (Object.keys does not trigger the getters).
+const DEPRECATED = ["lightBlue", "warmGray", "trueGray", "coolGray", "blueGray"];
+const colors = Object.fromEntries(
+  Object.keys(allColors)
+    .filter((key) => !DEPRECATED.includes(key))
+    .map((key) => [key, allColors[key]])
+);
 
 module.exports = {
+  darkMode: "class",
   content: [
     "./src/pages/**/*.{js,ts,jsx,tsx,mdx}",
     "./src/components/**/*.{js,ts,jsx,tsx,mdx}",

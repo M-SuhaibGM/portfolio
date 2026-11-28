@@ -65,6 +65,12 @@
     scroll-behavior: smooth;
   }
 
+  /* Lenis drives smooth scrolling itself; native smooth scroll would fight it */
+  html.lenis,
+  html.lenis body {
+    scroll-behavior: auto;
+  }
+
   body {
     background-color: rgb(var(--theme-bg));
     color: rgb(var(--theme-text));
@@ -114,4 +120,10 @@
     transform: translateY(-4px);
     box-shadow: 0 20px 60px rgb(var(--theme-accent) / 0.12);
   }
+}
+/* Hide the native cursor only while CustomCursor is active (fine pointer, no reduced motion).
+   Text fields and selects keep theirs. */
+html.has-custom-cursor,
+html.has-custom-cursor *:not(input):not(textarea):not(select) {
+  cursor: none;
 }

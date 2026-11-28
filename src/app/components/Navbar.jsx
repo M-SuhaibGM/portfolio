@@ -1,8 +1,10 @@
 "use client";
 import Link from "next/link";
+import Image from "next/image";
 import React, { useState, useEffect } from "react";
-import { motion, AnimatePresence } from "framer-motion";
+import { motion, AnimatePresence, useReducedMotion } from "framer-motion";
 import {
+  HomeIcon,
   Bars3Icon,
   XMarkIcon,
   UserIcon,
@@ -16,14 +18,17 @@ import {
 import NavLink from "./NavLink";
 import MenuOverlay from "./MenuOverlay";
 import ThemeToggle from "./ThemeToggle";
+import Magnetic from "./Magnetic";
 
+// Order matches the on-page section order in page.jsx
 const navLinks = [
+  { title: "Home", path: "#home", icon: <HomeIcon className="w-4 h-4" /> },
   { title: "About", path: "#about", icon: <UserIcon className="w-4 h-4" /> },
   { title: "Skills", path: "#skills", icon: <CommandLineIcon className="w-4 h-4" /> },
-  { title: "Projects", path: "#projects", icon: <CodeBracketIcon className="w-4 h-4" /> },
   { title: "Experience", path: "#experience", icon: <BriefcaseIcon className="w-4 h-4" /> },
-  { title: "Certificates", path: "#certificates", icon: <AcademicCapIcon className="w-4 h-4" /> },
+  { title: "Projects", path: "#projects", icon: <CodeBracketIcon className="w-4 h-4" /> },
   { title: "Achievements", path: "#achievements", icon: <SparklesIcon className="w-4 h-4" /> },
+  { title: "Certificates", path: "#certificates", icon: <AcademicCapIcon className="w-4 h-4" /> },
   { title: "Contact", path: "#contact", icon: <EnvelopeIcon className="w-4 h-4" /> },
 ];
 
@@ -33,6 +38,7 @@ const Navbar = () => {
   const [lastScrollY, setLastScrollY] = useState(0);
   const [navbarOpen, setNavbarOpen] = useState(false);
   const [hoveredIdx, setHoveredIdx] = useState(null);
+  const reduceMotion = useReducedMotion();
 
   useEffect(() => {
     const handleScroll = () => {
@@ -72,13 +78,15 @@ const Navbar = () => {
           <Link href="/" className="flex items-center gap-2.5 group/logo py-1">
             <div className="relative">
               <motion.div
-                animate={{ rotate: 360 }}
-                transition={{ duration: 15, repeat: Infinity, ease: "linear" }}
+                animate={reduceMotion ? undefined : { rotate: 360 }}
+                transition={reduceMotion ? undefined : { duration: 15, repeat: Infinity, ease: "linear" }}
                 className="absolute -inset-1 rounded-full bg-gradient-to-r from-theme-muted via-theme-muted-bg to-theme-accent opacity-50 blur-sm group-hover/logo:opacity-80 transition duration-300"
               />
-              <img
-                src="images/LOGO.png"
+              <Image
+                src="/images/LOGO.png"
                 alt="Muhammad Suhaib Logo"
+                width={36}
+                height={36}
                 className="relative w-8 h-8 sm:w-9 sm:h-9 rounded-full border border-theme-border object-cover transform group-hover/logo:scale-105 transition duration-300"
               />
             </div>
@@ -109,7 +117,9 @@ const Navbar = () => {
                       transition={{ type: "spring", stiffness: 400, damping: 30 }}
                     />
                   )}
-                  <NavLink href={link.path} title={link.title} icon={link.icon} />
+                  <Magnetic strength={0.25}>
+                    <NavLink href={link.path} title={link.title} icon={link.icon} />
+                  </Magnetic>
                 </li>
               ))}
             </ul>

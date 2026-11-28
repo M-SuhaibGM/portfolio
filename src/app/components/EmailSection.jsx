@@ -6,6 +6,8 @@ import { motion } from "framer-motion";
 import GithubIcon from "../../../public/github-icon.svg";
 import LinkedinIcon from "../../../public/linkedin-icon.svg";
 import { EnvelopeIcon, ChatBubbleBottomCenterTextIcon } from "@heroicons/react/24/outline";
+import RevealText from "./RevealText";
+import Magnetic from "./Magnetic";
 
 const EmailSection = () => {
   const [emailSubmitted, setEmailSubmitted] = useState(false);
@@ -38,15 +40,15 @@ const EmailSection = () => {
   };
 
   return (
-    <section id="contact" className="relative py-24 grid md:grid-cols-2 gap-12 items-center">
+    <div className="relative py-24 grid md:grid-cols-2 gap-12 items-center">
       {/* Background Warm Glow */}
       <div className="absolute top-1/2 left-0 -translate-y-1/2 -translate-x-1/2 w-72 h-72 bg-theme-muted/15 blur-[120px] rounded-full z-0 pointer-events-none" />
 
       <div className="z-10">
-        <motion.div initial={{ opacity: 0, x: -20 }} whileInView={{ opacity: 1, x: 0 }} transition={{ duration: 0.5 }}>
-          <h2 className="text-4xl font-black text-theme-text mb-4 tracking-tighter">
+        <motion.div initial={{ opacity: 0, x: -20 }} whileInView={{ opacity: 1, x: 0 }} viewport={{ once: true, margin: "-80px" }} transition={{ duration: 0.5 }}>
+          <RevealText as="h2" className="text-4xl font-black text-theme-text mb-4 tracking-tighter">
             Let&apos;s <span className="text-theme-muted">Connect</span>
-          </h2>
+          </RevealText>
           <p className="text-theme-muted mb-8 max-w-md leading-relaxed">
             I&apos;m currently open to new opportunities and collaborations.
             Whether you have a specific project in mind or just want to network,
@@ -67,20 +69,21 @@ const EmailSection = () => {
               { icon: GithubIcon, link: "https://github.com/M-SuhaibGM", label: "GitHub" },
               { icon: LinkedinIcon, link: "https://www.linkedin.com/in/muhammad-suhaib-811452326/", label: "LinkedIn" }
             ].map((social, i) => (
-              <Link
-                key={i}
-                href={social.link}
-                target="_blank"
-                className="p-3 bg-theme-bg border border-theme-border rounded-xl hover:border-theme-accent transition-all group shadow-sm hover:shadow-[0_4px_20px_rgb(var(--theme-accent)/0.08)]"
-              >
-                <Image
-                  src={social.icon}
-                  alt={social.label}
-                  width={24}
-                  height={24}
-                  className="dark:invert-0 invert grayscale group-hover:grayscale-0 transition-all"
-                />
-              </Link>
+              <Magnetic key={i} strength={0.4}>
+                <Link
+                  href={social.link}
+                  target="_blank"
+                  className="block p-3 bg-theme-bg border border-theme-border rounded-xl hover:border-theme-accent transition-all group shadow-sm hover:shadow-[0_4px_20px_rgb(var(--theme-accent)/0.08)]"
+                >
+                  <Image
+                    src={social.icon}
+                    alt={social.label}
+                    width={24}
+                    height={24}
+                    className="dark:invert-0 invert grayscale group-hover:grayscale-0 transition-all"
+                  />
+                </Link>
+              </Magnetic>
             ))}
           </div>
         </motion.div>
@@ -89,6 +92,7 @@ const EmailSection = () => {
       <motion.div
         initial={{ opacity: 0, scale: 0.95 }}
         whileInView={{ opacity: 1, scale: 1 }}
+        viewport={{ once: true, margin: "-80px" }}
         className="z-10 bg-theme-bg border border-theme-border p-8 rounded-3xl shadow-[0_8px_40px_rgb(var(--theme-accent)/0.06)] backdrop-blur-sm"
       >
         {emailSubmitted ? (
@@ -165,7 +169,7 @@ const EmailSection = () => {
           </form>
         )}
       </motion.div>
-    </section>
+    </div>
   );
 };
 

@@ -1,8 +1,14 @@
 "use client";
-import React, { useState } from "react";
+import React, { useEffect, useRef, useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
-import { motion, useReducedMotion } from "framer-motion";
+import {
+  motion,
+  useReducedMotion,
+  useMotionValue,
+  useMotionTemplate,
+  useSpring,
+} from "framer-motion";
 import GithubIcon from "../../../public/github-icon.svg";
 import {
   ArrowTopRightOnSquareIcon,
@@ -13,6 +19,8 @@ import {
 } from "@heroicons/react/24/outline";
 
 const TECH_PREVIEW_COUNT = 8;
+const TILT_MAX_DEG = 8;
+const TILT_SPRING = { stiffness: 200, damping: 20, mass: 0.5 };
 
 const splitLabel = (str) => {
   const match = str.match(/^([^:]{2,40}):\s+(.+)$/);
@@ -34,6 +42,45 @@ const ProjectCard = ({ project, index }) => {
   } = project;
 
   const reduceMotion = useReducedMotion();
+
+  // Tilt + spotlight state. Starts as "coarse" so touch devices never tilt (and SSR/hydration match);
+  // flipped to false after mount on devices whose primary pointer is fine (mouse/trackpad).
+  const [isCoarse, setIsCoarse] = useState(true);
+  useEffect(() => {
+    const mq = window.matchMedia("(pointer: coarse)");
+    const update = () => setIsCoarse(mq.matches);
+    update();
+    mq.addEventListener("change", update);
+    return () => mq.removeEventListener("change", update);
+  }, []);
+  const canTilt = !isCoarse && !reduceMotion;
+
+  const thumbRef = useRef(null);
+  const rawRotateX = useMotionValue(0);
+  const rawRotateY = useMotionValue(0);
+  const rotateX = useSpring(rawRotateX, TILT_SPRING);
+  const rotateY = useSpring(rawRotateY, TILT_SPRING);
+  const spotX = useMotionValue(0);
+  const spotY = useMotionValue(0);
+  const spotlight = useMotionTemplate`radial-gradient(circle 280px at ${spotX}px ${spotY}px, rgb(var(--theme-accent) / 0.25), transparent 70%)`;
+
+  const handlePointerMove = (e) => {
+    if (e.pointerType === "touch" || isCoarse || !thumbRef.current) return;
+    const rect = thumbRef.current.getBoundingClientRect();
+    const x = e.clientX - rect.left;
+    const y = e.clientY - rect.top;
+    spotX.set(x);
+    spotY.set(y);
+    if (canTilt) {
+      rawRotateY.set((x / rect.width - 0.5) * 2 * TILT_MAX_DEG);
+      rawRotateX.set(-(y / rect.height - 0.5) * 2 * TILT_MAX_DEG);
+    }
+  };
+  const handlePointerLeave = () => {
+    rawRotateX.set(0);
+    rawRotateY.set(0);
+  };
+
   const isEven = index % 2 === 0;
   const hasLive = Boolean(previewUrl) && previewUrl !== "/";
   const hasRepo = Boolean(gitUrl);
@@ -67,15 +114,22 @@ const ProjectCard = ({ project, index }) => {
   };
 
   const Thumbnail = (
+    <div
+      ref={thumbRef}
+      onPointerMove={handlePointerMove}
+      onPointerLeave={handlePointerLeave}
+      style={{ perspective: 1000 }}
+    >
     <motion.div
-      whileHover={reduceMotion ? undefined : { scale: 1.05 }}
-      className="relative group rounded-[2rem] overflow-hidden bg-theme-surface dark:bg-slate-900 shadow-[0_8px_30px_rgba(0,0,0,0.08)]"
+      whileHover={reduceMotion ? undefined : { scale: 1.03 }}
+      style={canTilt ? { rotateX, rotateY } : undefined}
+      className="relative group rounded-[2rem] overflow-hidden bg-theme-surface dark:bg-slate-900 shadow-[0_8px_30px_rgba(0,0,0,0.08)] will-change-transform"
     >
       {/* Warm animated border glow */}
       <motion.div
         className="absolute inset-0 rounded-[2rem] border-2 border-transparent bg-gradient-to-r from-theme-muted/50 via-theme-muted-bg/50 to-theme-accent/50 -z-10 opacity-0 group-hover:opacity-100 transition-opacity duration-500 blur"
-        animate={{ backgroundPosition: ["0%", "100%", "0%"] }}
-        transition={{ duration: 3, repeat: Infinity }}
+        animate={reduceMotion ? undefined : { backgroundPosition: ["0%", "100%", "0%"] }}
+        transition={reduceMotion ? undefined : { duration: 3, repeat: Infinity }}
       />
 
       <div className="relative border-2 border-theme-border dark:border-white/10 rounded-[2rem] overflow-hidden">
@@ -85,8 +139,19 @@ const ProjectCard = ({ project, index }) => {
           width={1200}
           height={800}
           sizes="(min-width: 768px) 50vw, 100vw"
-          className="w-full h-auto aspect-video object-cover group-hover:scale-110 transition-transform duration-500"
+          className={`w-full h-auto aspect-video object-cover transition-transform duration-500 ${
+            reduceMotion ? "" : "group-hover:scale-110"
+          }`}
         />
+
+        {/* Cursor-following spotlight (mouse/trackpad only) */}
+        {!isCoarse && (
+          <motion.div
+            aria-hidden
+            className="pointer-events-none absolute inset-0 opacity-0 group-hover:opacity-100 transition-opacity duration-300"
+            style={{ background: spotlight }}
+          />
+        )}
 
         <motion.div
           className="absolute inset-0 bg-gradient-to-t from-theme-accent/60 via-black/10 to-transparent"
@@ -111,8 +176,8 @@ const ProjectCard = ({ project, index }) => {
           >
             <motion.span
               className="bg-theme-accent text-white px-8 py-4 rounded-full font-black text-sm shadow-2xl backdrop-blur-sm"
-              animate={{ y: [0, -8, 0] }}
-              transition={{ duration: 2, repeat: Infinity }}
+              animate={reduceMotion ? undefined : { y: [0, -8, 0] }}
+              transition={reduceMotion ? undefined : { duration: 2, repeat: Infinity }}
             >
               VIEW LIVE
             </motion.span>
@@ -120,6 +185,7 @@ const ProjectCard = ({ project, index }) => {
         )}
       </div>
     </motion.div>
+    </div>
   );
 
   return (

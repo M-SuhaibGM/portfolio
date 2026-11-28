@@ -1,7 +1,9 @@
 "use client";
 import React from 'react';
 import Link from 'next/link';
+import Image from 'next/image';
 import { motion } from 'framer-motion';
+import Magnetic from './Magnetic';
 import { EnvelopeIcon, PhoneIcon, ChevronUpIcon } from "@heroicons/react/24/outline";
 
 const Footer = () => {
@@ -33,15 +35,16 @@ const Footer = () => {
                 { name: "GitHub", href: "https://github.com/M-SuhaibGM" },
                 { name: "LinkedIn", href: "https://www.linkedin.com/in/muhammad-suhaib-811452326/" },
               ].map((link) => (
-                <a
-                  key={link.name}
-                  href={link.href}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="text-theme-muted hover:text-theme-subtext dark:hover:text-theme-text transition-colors w-fit"
-                >
-                  {link.name}
-                </a>
+                <Magnetic key={link.name} className="w-fit" strength={0.3}>
+                  <a
+                    href={link.href}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="block text-theme-muted hover:text-theme-subtext dark:hover:text-theme-text transition-colors"
+                  >
+                    {link.name}
+                  </a>
+                </Magnetic>
               ))}
             </div>
           </div>
@@ -62,9 +65,11 @@ const Footer = () => {
                 <span>0325-3903723</span>
               </div>
               <div className="flex items-center gap-2 mt-4">
-                <img
+                <Image
                   src="https://img.icons8.com/ios-filled/50/ACA59B/whatsapp.png"
                   alt="WhatsApp"
+                  width={20}
+                  height={20}
                   className="w-5 h-5 opacity-70"
                 />
                 <span className="text-sm font-medium text-theme-muted">Active on WhatsApp</span>

@@ -1,9 +1,25 @@
 import { NextResponse } from "next/server";
 import nodemailer from "nodemailer";
 
+// Escape user-supplied text before interpolating it into the HTML body
+const escapeHtml = (value) =>
+  String(value ?? "")
+    .replace(/&/g, "&amp;")
+    .replace(/</g, "&lt;")
+    .replace(/>/g, "&gt;")
+    .replace(/"/g, "&quot;")
+    .replace(/'/g, "&#39;");
+
+// Strip CR/LF so user input can't inject mail headers via the subject line
+const singleLine = (value) => String(value ?? "").replace(/[\r\n]+/g, " ").trim();
+
 export async function POST(req) {
   try {
     const { email, subject, message } = await req.json();
+
+    const safeEmail = escapeHtml(singleLine(email));
+    const safeSubject = escapeHtml(singleLine(subject));
+    const safeMessage = escapeHtml(message).replace(/\r?\n/g, "<br />");
 
     // 1. Create a transporter (The connection to your email service)
     const transporter = nodemailer.createTransport({
@@ -18,25 +34,25 @@ export async function POST(req) {
     const mailOptions = {
       from: process.env.EMAIL_USER,
       to: "mmsohaib617@gmail.com",
-      subject: subject,
+      subject: singleLine(subject),
       // Using 'html' instead of 'react' component
       html: `
         <div style="font-family: sans-serif;">
-          <h1>${subject}</h1>
+          <h1>${safeSubject}</h1>
           <p>Thank you for contacting us!</p>
-          <p><strong>From:</strong> ${email}</p>
+          <p><strong>From:</strong> ${safeEmail}</p>
           <p><strong>New message submitted:</strong></p>
-          <p>${message}</p>
+          <p>${safeMessage}</p>
         </div>
       `,
     };
 
     // 3. Send the email
-    const info = await transporter.sendMail(mailOptions);
+    await transporter.sendMail(mailOptions);
 
-    return NextResponse.json({ message: "Email sent successfully", info });
+    return NextResponse.json({ success: true });
   } catch (error) {
     console.error("Nodemailer error:", error);
-    return NextResponse.json({ error: error.message }, { status: 500 });
+    return NextResponse.json({ error: "Failed to send email" }, { status: 500 });
   }
 }

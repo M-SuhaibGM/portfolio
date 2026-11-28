@@ -1,7 +1,10 @@
 "use client";
 import React, { useTransition, useState } from "react";
+import Image from "next/image";
 import { motion, AnimatePresence } from "framer-motion";
 import TabButton from "./TabButton";
+import TechTicker from "./TechTicker";
+import RevealText from "./RevealText";
 import {
   AcademicCapIcon,
   MapPinIcon,
@@ -64,7 +67,7 @@ const AboutSection = () => {
   };
 
   return (
-    <section className="py-20 text-theme-text" id="about">
+    <div className="py-20 text-theme-text">
       <div className="md:grid md:grid-cols-2 gap-12 items-start xl:gap-24">
 
         {/* LEFT SIDE: Identity & Status */}
@@ -72,12 +75,15 @@ const AboutSection = () => {
           <motion.div
             initial={{ opacity: 0, scale: 0.95 }}
             whileInView={{ opacity: 1, scale: 1 }}
+            viewport={{ once: true, margin: "-80px" }}
             className="relative rounded-3xl overflow-hidden border border-theme-border dark:border-white/10 h-[450px] shadow-[0_20px_60px_rgba(0,0,0,0.08)] group"
           >
-            <img
+            <Image
               src="/images/bg.jpg"
               alt="Work Setup"
-              className="object-cover w-full h-full transition-transform duration-700 group-hover:scale-110"
+              fill
+              sizes="(min-width: 1024px) 40vw, 100vw"
+              className="object-cover transition-transform duration-700 group-hover:scale-110"
             />
             <div className="absolute inset-0 bg-gradient-to-t from-theme-text/80 via-black/20 to-transparent" />
 
@@ -87,7 +93,7 @@ const AboutSection = () => {
               </div>
               <div>
                 <p className="text-[10px] opacity-70 uppercase font-black tracking-widest">Current Location</p>
-                <span className="text-base font-bold">Lahore, Punjab, Pakistan</span>
+                <span className="text-base font-bold">Islamabad, Pakistan</span>
               </div>
             </div>
           </motion.div>
@@ -109,9 +115,9 @@ const AboutSection = () => {
         {/* RIGHT SIDE: Narrative & Education */}
         <div className="mt-8 md:mt-0 flex flex-col h-full">
           <div className="mb-8">
-            <h2 className="text-5xl font-black mb-6 tracking-tighter text-theme-text">
+            <RevealText as="h2" className="text-5xl font-black mb-6 tracking-tighter text-theme-text">
               About <span className="text-transparent bg-clip-text bg-gradient-to-r from-theme-accent to-theme-muted">Me</span>
-            </h2>
+            </RevealText>
             <p className="text-lg lg:text-xl text-theme-muted leading-relaxed">
               Full-Stack Developer with hands-on experience building and deploying 6
               production applications. Skilled in Next.js, TypeScript, Docker, and CI/CD
@@ -145,29 +151,9 @@ const AboutSection = () => {
         </div>
       </div>
 
-      {/* BACKGROUND TECH MARQUEE */}
-      <div className="mt-32 overflow-hidden relative opacity-20 dark:opacity-40 pointer-events-none">
-        <motion.div
-          animate={{ x: [0, -1200] }}
-          transition={{ duration: 30, repeat: Infinity, ease: "linear" }}
-          className="flex gap-16 whitespace-nowrap select-none"
-        >
-          {[...Array(2)].map((_, i) => (
-            <div key={i} className="flex gap-16 items-center">
-              {["NEXT.JS", "REACT", "AWS", "PRISMA", "MONGODB", "TYPESCRIPT", "TAILWIND", "NODE.JS"].map((tech) => (
-                <span
-                  key={tech}
-                  className="text-6xl md:text-8xl font-black text-transparent border-b-4 border-theme-border px-2 italic text-theme-subtext"
-                  style={{ WebkitTextStroke: `1px rgb(var(--theme-muted))` }}
-                >
-                  {tech}
-                </span>
-              ))}
-            </div>
-          ))}
-        </motion.div>
-      </div>
-    </section>
+      {/* BACKGROUND TECH MARQUEE (scroll-velocity reactive) */}
+      <TechTicker />
+    </div>
   );
 };
 

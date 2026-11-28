@@ -1,9 +1,12 @@
 "use client";
 import React from "react";
+import dynamic from "next/dynamic";
 import Image from "next/image";
-import { motion } from "framer-motion";
+import { motion, useReducedMotion } from "framer-motion";
 import Link from "next/link";
 import { TypeAnimation } from "react-type-animation";
+import useShow3D from "./useShow3D";
+import Magnetic from "./Magnetic";
 import {
   MapPinIcon,
   ArrowDownTrayIcon,
@@ -42,9 +45,14 @@ const stats = [
   { value: "30+", label: "Projects Completed" },
 ];
 
+// WebGL blob behind the avatar. Client-only; the chunk is only fetched when rendered.
+const HeroScene = dynamic(() => import("./HeroScene"), { ssr: false });
+
 const HeroSection = () => {
+  const reduceMotion = useReducedMotion();
+  const show3D = useShow3D();
   return (
-    <section className="relative py-12 md:py-20 lg:py-28 xl:py-32 overflow-hidden w-full">
+    <div className="relative py-12 md:py-20 lg:py-28 xl:py-32 overflow-hidden w-full">
       {/* Warm Ambient Glows */}
       <div className="absolute top-[-120px] left-[-80px] w-[300px] sm:w-[400px] h-[300px] sm:h-[400px] bg-theme-muted/15 blur-[100px] sm:blur-[130px] rounded-full z-0 animate-warm-pulse" />
       <div className="absolute bottom-[-100px] right-[5%] w-[280px] sm:w-[350px] h-[280px] sm:h-[350px] bg-theme-muted-bg/25 blur-[90px] sm:blur-[120px] rounded-full z-0 animate-warm-pulse" style={{ animationDelay: '2s' }} />
@@ -118,23 +126,27 @@ const HeroSection = () => {
 
           {/* Buttons */}
           <div className="flex flex-col sm:flex-row gap-4 w-full sm:w-auto mb-8">
-            <Link
-              href="#contact"
-              className="px-8 md:px-10 py-3.5 md:py-4 rounded-full bg-theme-accent text-white font-black hover:bg-theme-text transition-all text-center shadow-lg shadow-theme-accent/20 hover:shadow-theme-accent/40 hover:scale-105 transform duration-300 group"
-            >
-              <span className="flex items-center gap-2 justify-center">
-                Let&apos;s Talk
-                <SparklesIcon className="w-4 h-4 group-hover:animate-spin" />
-              </span>
-            </Link>
-            <a
-              href="/Resume.pdf"
-              download
-              className="px-8 md:px-10 py-3.5 md:py-4 rounded-full border border-theme-border hover:bg-theme-muted-bg/30 text-theme-subtext font-bold flex items-center justify-center gap-2 transition-all hover:border-theme-border-h hover:shadow-lg"
-            >
-              <ArrowDownTrayIcon className="w-5 h-5" />
-              Download CV
-            </a>
+            <Magnetic strength={0.35}>
+              <Link
+                href="#contact"
+                className="block px-8 md:px-10 py-3.5 md:py-4 rounded-full bg-theme-accent text-white font-black hover:bg-theme-text transition-all text-center shadow-lg shadow-theme-accent/20 hover:shadow-theme-accent/40 hover:scale-105 transform duration-300 group"
+              >
+                <span className="flex items-center gap-2 justify-center">
+                  Let&apos;s Talk
+                  <SparklesIcon className="w-4 h-4 group-hover:animate-spin" />
+                </span>
+              </Link>
+            </Magnetic>
+            <Magnetic strength={0.35}>
+              <a
+                href="/Resume.pdf"
+                download
+                className="px-8 md:px-10 py-3.5 md:py-4 rounded-full border border-theme-border hover:bg-theme-muted-bg/30 text-theme-subtext font-bold flex items-center justify-center gap-2 transition-all hover:border-theme-border-h hover:shadow-lg"
+              >
+                <ArrowDownTrayIcon className="w-5 h-5" />
+                Download CV
+              </a>
+            </Magnetic>
           </div>
 
           {/* Stats row */}
@@ -164,21 +176,12 @@ const HeroSection = () => {
 
             <div className="relative flex items-center justify-center w-[75%] sm:w-[70%] lg:w-[85%] xl:w-[80%] aspect-square">
 
-              {/* Multiple animated ring effects */}
+              {/* 3D blob (md+ and no reduced motion); sits behind the avatar */}
+              {show3D && <HeroScene />}
+
+              {/* Soft pulsing glow */}
               <div className="absolute inset-0 -z-10 flex items-center justify-center">
                 <div className="absolute inset-0 rounded-full bg-gradient-to-r from-theme-muted/20 via-theme-muted-bg/15 to-theme-accent/10 blur-2xl animate-warm-pulse" />
-                <div className="absolute inset-0 rounded-full border-2 border-theme-border-h/20 animate-spin-slow" />
-                <div className="absolute inset-[-5%] rounded-full border border-theme-border/20 animate-spin-slower" />
-                <div className="absolute inset-[-10%] rounded-full border border-theme-accent/10 animate-spin-slow-reverse" />
-
-                <div className="absolute inset-[-15%] rounded-full animate-spin-slower">
-                  <div className="absolute top-0 left-1/2 -translate-x-1/2 w-2.5 h-2.5 rounded-full bg-theme-accent shadow-lg shadow-theme-accent/30" />
-                  <div className="absolute bottom-0 left-1/2 -translate-x-1/2 w-2.5 h-2.5 rounded-full bg-theme-muted shadow-lg shadow-theme-muted/40" />
-                  <div className="absolute top-1/2 left-0 -translate-y-1/2 w-2.5 h-2.5 rounded-full bg-theme-muted-bg shadow-lg shadow-theme-muted-bg/50" />
-                  <div className="absolute top-1/2 right-0 -translate-y-1/2 w-2.5 h-2.5 rounded-full bg-theme-accent/60 shadow-lg" />
-                </div>
-
-                <div className="absolute inset-[-20%] rounded-full border border-dashed border-theme-border-h/10 animate-spin-slow" />
               </div>
 
               {/* Soft circular glow */}
@@ -220,13 +223,12 @@ const HeroSection = () => {
             {badges.map(({ icon: Icon, label, position, delay, color }) => (
               <motion.div
                 key={label}
-                animate={{ y: [0, -6, 0] }}
-                transition={{
-                  duration: 3.5,
-                  repeat: Infinity,
-                  ease: "easeInOut",
-                  delay,
-                }}
+                animate={reduceMotion ? undefined : { y: [0, -6, 0] }}
+                transition={
+                  reduceMotion
+                    ? undefined
+                    : { duration: 3.5, repeat: Infinity, ease: "easeInOut", delay }
+                }
                 className={`absolute ${position} z-30 flex items-center gap-1.5 bg-theme-bg/95 backdrop-blur border border-theme-border rounded-xl px-2 py-1.5 sm:px-2.5 sm:py-1.5 shadow-[0_4px_20px_rgba(0,0,0,0.08)] hover:border-theme-border-h transition-all duration-300 group`}
               >
                 <span className={`flex items-center justify-center w-5 h-5 sm:w-6 sm:h-6 rounded-full bg-gradient-to-br ${color}`}>
@@ -240,31 +242,7 @@ const HeroSection = () => {
           </div>
         </motion.div>
       </div>
-
-      <style jsx>{`
-        @keyframes spin-slow {
-          from { transform: rotate(0deg); }
-          to { transform: rotate(360deg); }
-        }
-        @keyframes spin-slower {
-          from { transform: rotate(360deg); }
-          to { transform: rotate(0deg); }
-        }
-        @keyframes spin-slow-reverse {
-          from { transform: rotate(360deg); }
-          to { transform: rotate(0deg); }
-        }
-        .animate-spin-slow {
-          animation: spin-slow 20s linear infinite;
-        }
-        .animate-spin-slower {
-          animation: spin-slower 30s linear infinite;
-        }
-        .animate-spin-slow-reverse {
-          animation: spin-slow-reverse 25s linear infinite;
-        }
-      `}</style>
-    </section>
+    </div>
   );
 };
 

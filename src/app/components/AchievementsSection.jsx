@@ -1,6 +1,6 @@
 "use client";
 import React from "react";
-import { motion } from "framer-motion";
+import { motion, useReducedMotion } from "framer-motion";
 import {
   Rocket,
   Globe2,
@@ -58,8 +58,9 @@ const floatVariants = {
 };
 
 export default function AchievementsSection({ className = "" }) {
+  const reduceMotion = useReducedMotion();
   return (
-    <section
+    <div
       className={`w-full bg-gradient-to-b from-theme-surface via-theme-bg to-theme-surface text-theme-text px-4 py-24 sm:px-10 lg:px-16 relative overflow-hidden rounded-3xl ${className}`}
     >
       {/* Warm Background Elements */}
@@ -73,8 +74,8 @@ export default function AchievementsSection({ className = "" }) {
             key={i}
             className="absolute w-1 h-1 bg-theme-muted/40 rounded-full"
             style={{ left: `${(i * 13 + 7) % 100}%`, top: `${(i * 17 + 11) % 100}%` }}
-            animate={{ y: [0, -30, 0], opacity: [0.3, 0.8, 0.3] }}
-            transition={{ duration: (i % 3) + 2, repeat: Infinity, ease: "easeInOut", delay: (i % 4) * 0.5 }}
+            animate={reduceMotion ? undefined : { y: [0, -30, 0], opacity: [0.3, 0.8, 0.3] }}
+            transition={reduceMotion ? undefined : { duration: (i % 3) + 2, repeat: Infinity, ease: "easeInOut", delay: (i % 4) * 0.5 }}
           />
         ))}
       </div>
@@ -129,7 +130,7 @@ export default function AchievementsSection({ className = "" }) {
                   <motion.div
                     variants={floatVariants}
                     initial="initial"
-                    animate="animate"
+                    animate={reduceMotion ? "initial" : "animate"}
                     className={`w-14 h-14 rounded-xl bg-gradient-to-br ${item.color} p-3 mb-5 shadow-lg group-hover:scale-110 transition-transform duration-300`}
                   >
                     <Icon className="w-full h-full text-white" />
@@ -215,12 +216,15 @@ export default function AchievementsSection({ className = "" }) {
             <span className="text-sm text-theme-subtext dark:text-theme-subtext">
               View Complete Portfolio
             </span>
-            <motion.div animate={{ x: [0, 5, 0] }} transition={{ duration: 1.5, repeat: Infinity }}>
+            <motion.div
+              animate={reduceMotion ? undefined : { x: [0, 5, 0] }}
+              transition={reduceMotion ? undefined : { duration: 1.5, repeat: Infinity }}
+            >
               <ArrowUpRight className="w-4 h-4 text-theme-muted" />
             </motion.div>
           </div>
         </motion.div>
       </div>
-    </section>
+    </div>
   );
 }

@@ -22,10 +22,11 @@ const VideoBackground = ({ src = "/background.mp4" }) => {
         loop
         muted
         playsInline
+        preload="metadata"
+        poster="/background-poster.jpg"
         className="absolute inset-0 w-full h-full object-cover"
       >
         <source src={src} type="video/mp4" />
-        <source src={src.replace(".mp4", ".webm")} type="video/webm" />
       </video>
 
       {/* Theme-aware overlay — reduces video intensity for readability */}

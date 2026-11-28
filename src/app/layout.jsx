@@ -1,9 +1,13 @@
 import './globals.css'
 // import { Inter } from 'next/font/google'
 import { ThemeProvider } from "./components/ThemeProvider";
+import SmoothScroll from "./components/SmoothScroll";
+import CustomCursor from "./components/CustomCursor";
 // const inter = Inter({ subsets: ['latin'] })
 
 export const metadata = {
+  // Resolves the relative OG/Twitter image URLs below. Placeholder domain until the real one exists.
+  metadataBase: new URL(process.env.NEXT_PUBLIC_SITE_URL || 'https://portfolio.com'),
   title: 'Muhammad Suhaib | Full Stack Web Developer',
   description: 'Full stack web developer specializing in React, Node.js, and modern web technologies. Explore my portfolio and projects.',
   keywords: ['web developer', 'full stack developer', 'React', 'Node.js', 'JavaScript', 'portfolio'],
@@ -58,7 +62,8 @@ export default function RootLayout({ children }) {
       </head>
       <body>
         <ThemeProvider attribute="class" defaultTheme="light" enableSystem>
-          {children}
+          <SmoothScroll>{children}</SmoothScroll>
+          <CustomCursor />
         </ThemeProvider>
       </body>
     </html>

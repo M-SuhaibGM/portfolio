@@ -1,6 +1,6 @@
 "use client";
-import React from "react";
-import { motion } from "framer-motion";
+import React, { useEffect, useRef, useState } from "react";
+import { motion, useScroll, useSpring, useReducedMotion } from "framer-motion";
 import {
   BriefcaseIcon,
   CalendarIcon,
@@ -10,19 +10,39 @@ import {
   ArrowTrendingUpIcon,
 } from "@heroicons/react/24/outline";
 import { EXPERIENCE_DATA } from "./Data";
+import { ease, viewport, fadeUp, fadeInLeft, stagger } from "./motion";
+import RevealText from "./RevealText";
 
-/* ---------- animation presets ---------- */
-const ease = [0.22, 1, 0.36, 1];
+const achievementsStagger = stagger(0.05, 0.1);
 
-const fadeUp = {
-  initial: { opacity: 0, y: 40 },
-  whileInView: { opacity: 1, y: 0 },
-  viewport: { once: true, margin: "-80px" },
+// True at >= 1024px (the breakpoint where timeline cards alternate sides)
+const useIsLg = () => {
+  const [isLg, setIsLg] = useState(false);
+  useEffect(() => {
+    const mql = window.matchMedia("(min-width: 1024px)");
+    const update = () => setIsLg(mql.matches);
+    update();
+    mql.addEventListener("change", update);
+    return () => mql.removeEventListener("change", update);
+  }, []);
+  return isLg;
 };
 
 const ExperienceSection = () => {
+  const timelineRef = useRef(null);
+  const isLg = useIsLg();
+  const reduceMotion = useReducedMotion();
+
+  // 0 when the timeline top reaches 75% down the viewport, 1 when its bottom reaches mid-screen
+  const { scrollYProgress } = useScroll({
+    target: timelineRef,
+    offset: ["start 0.75", "end 0.5"],
+  });
+  const smoothProgress = useSpring(scrollYProgress, { stiffness: 120, damping: 30, restDelta: 0.001 });
+  const lineProgress = reduceMotion ? 1 : smoothProgress;
+
   return (
-    <section id="experience" className="relative py-28 px-4 bg-theme-surface overflow-hidden">
+    <div className="relative py-28 px-4 bg-theme-surface overflow-hidden">
       {/* ambient background accents */}
       <div className="pointer-events-none absolute inset-0" aria-hidden="true">
         <div className="absolute -top-32 left-1/4 h-72 w-72 rounded-full bg-theme-muted/10 blur-[100px]" />
@@ -46,7 +66,7 @@ const ExperienceSection = () => {
         <motion.div
           initial="initial"
           whileInView="whileInView"
-          viewport={fadeUp.viewport}
+          viewport={viewport}
           variants={fadeUp}
           transition={{ duration: 0.7, ease }}
           className="mb-20 flex items-start gap-6"
@@ -59,104 +79,115 @@ const ExperienceSection = () => {
               </span>
               <div className="h-px flex-1 bg-gradient-to-r from-theme-border to-transparent" />
             </div>
-            <h2 className="text-5xl md:text-6xl font-black text-theme-text tracking-tighter leading-[0.95]">
+            <RevealText
+              as="h2"
+              className="text-5xl md:text-6xl font-black text-theme-text tracking-tighter leading-[0.95]"
+            >
               PROFESSIONAL
               <br />
               <span className="text-gradient-warm italic">JOURNEY</span>
-            </h2>
+            </RevealText>
           </div>
         </motion.div>
 
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-14">
-          {/* ---------- Left: Summary / Philosophy (sticky) ---------- */}
-          <div className="lg:col-span-4">
-            <div className="lg:sticky lg:top-28 space-y-8">
-              <motion.p
-                initial="initial"
-                whileInView="whileInView"
-                viewport={fadeUp.viewport}
-                variants={fadeUp}
-                transition={{ duration: 0.6, ease, delay: 0.1 }}
-                className="text-theme-subtext text-lg leading-relaxed"
-              >
-                My professional background is rooted in building efficient,
-                user-centric applications. I focus on bridging the gap between
-                complex backend logic and seamless frontend experiences.
-              </motion.p>
+        {/* ---------- Summary / Philosophy ---------- */}
+        <div className="grid grid-cols-1 lg:grid-cols-3 gap-8 mb-20 items-start">
+          <motion.p
+            initial="initial"
+            whileInView="whileInView"
+            viewport={viewport}
+            variants={fadeUp}
+            transition={{ duration: 0.6, ease, delay: 0.1 }}
+            className="text-theme-subtext text-lg leading-relaxed"
+          >
+            My professional background is rooted in building efficient,
+            user-centric applications. I focus on bridging the gap between
+            complex backend logic and seamless frontend experiences.
+          </motion.p>
 
-              <motion.div
-                initial="initial"
-                whileInView="whileInView"
-                viewport={fadeUp.viewport}
-                variants={fadeUp}
-                transition={{ duration: 0.6, ease, delay: 0.2 }}
-                className="relative p-6 rounded-3xl bg-theme-bg/60 backdrop-blur-sm border border-theme-border overflow-hidden group"
-              >
-                <div className="absolute inset-0 bg-gradient-to-br from-theme-accent/5 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500" />
-                <div className="relative">
-                  <div className="flex items-center gap-2 mb-3">
-                    <div className="h-1.5 w-1.5 rounded-full bg-theme-accent animate-pulse" />
-                    <p className="text-theme-muted font-black text-[10px] uppercase tracking-[0.22em]">
-                      Philosophy
-                    </p>
-                  </div>
-                  <p className="text-theme-text text-base italic font-medium leading-relaxed">
-                    &ldquo;Code is not just about solving problems; it&apos;s
-                    about creating scalable systems that empower users.&rdquo;
-                  </p>
-                </div>
-              </motion.div>
-
-              {/* little stat strip */}
-              <motion.div
-                initial="initial"
-                whileInView="whileInView"
-                viewport={fadeUp.viewport}
-                variants={fadeUp}
-                transition={{ duration: 0.6, ease, delay: 0.3 }}
-                className="grid grid-cols-2 gap-3"
-              >
-                <div className="p-4 rounded-2xl border border-theme-border bg-theme-bg/40">
-                  <p className="text-3xl font-black text-theme-text">
-                    {EXPERIENCE_DATA.length}
-                  </p>
-                  <p className="text-[10px] font-black uppercase tracking-widest text-theme-muted mt-1">
-                    Roles
-                  </p>
-                </div>
-                <div className="p-4 rounded-2xl border border-theme-border bg-theme-bg/40">
-                  <ArrowTrendingUpIcon className="w-6 h-6 text-theme-accent mb-2" />
-                  <p className="text-[10px] font-black uppercase tracking-widest text-theme-muted">
-                    Always growing
-                  </p>
-                </div>
-              </motion.div>
+          <motion.div
+            initial="initial"
+            whileInView="whileInView"
+            viewport={viewport}
+            variants={fadeUp}
+            transition={{ duration: 0.6, ease, delay: 0.2 }}
+            className="relative p-6 rounded-3xl bg-theme-bg/60 backdrop-blur-sm border border-theme-border overflow-hidden group"
+          >
+            <div className="absolute inset-0 bg-gradient-to-br from-theme-accent/5 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500" />
+            <div className="relative">
+              <div className="flex items-center gap-2 mb-3">
+                <div className="h-1.5 w-1.5 rounded-full bg-theme-accent motion-safe:animate-pulse" />
+                <p className="text-theme-muted font-black text-[10px] uppercase tracking-[0.22em]">
+                  Philosophy
+                </p>
+              </div>
+              <p className="text-theme-text text-base italic font-medium leading-relaxed">
+                &ldquo;Code is not just about solving problems; it&apos;s
+                about creating scalable systems that empower users.&rdquo;
+              </p>
             </div>
+          </motion.div>
+
+          {/* little stat strip */}
+          <motion.div
+            initial="initial"
+            whileInView="whileInView"
+            viewport={viewport}
+            variants={fadeUp}
+            transition={{ duration: 0.6, ease, delay: 0.3 }}
+            className="grid grid-cols-2 gap-3"
+          >
+            <div className="p-4 rounded-2xl border border-theme-border bg-theme-bg/40">
+              <p className="text-3xl font-black text-theme-text">
+                {EXPERIENCE_DATA.length}
+              </p>
+              <p className="text-[10px] font-black uppercase tracking-widest text-theme-muted mt-1">
+                Roles
+              </p>
+            </div>
+            <div className="p-4 rounded-2xl border border-theme-border bg-theme-bg/40">
+              <ArrowTrendingUpIcon className="w-6 h-6 text-theme-accent mb-2" />
+              <p className="text-[10px] font-black uppercase tracking-widest text-theme-muted">
+                Always growing
+              </p>
+            </div>
+          </motion.div>
+        </div>
+
+        {/* ---------- Timeline ---------- */}
+        <div ref={timelineRef} className="relative">
+          {/* vertical spine: faint track + accent line that draws with scroll */}
+          <div
+            className="hidden md:block absolute left-[14px] lg:left-1/2 lg:-translate-x-1/2 top-3 bottom-3 w-0.5"
+            aria-hidden="true"
+          >
+            <div className="absolute inset-0 rounded-full bg-theme-border/60" />
+            <motion.div
+              style={{ scaleY: lineProgress }}
+              className="absolute inset-0 origin-top rounded-full bg-gradient-to-b from-theme-accent to-theme-muted"
+            />
           </div>
 
-          {/* ---------- Right: Timeline ---------- */}
-          <div className="lg:col-span-8 relative">
-            {/* vertical spine */}
-            <div className="absolute left-[14px] top-3 bottom-3 w-px bg-gradient-to-b from-theme-accent/60 via-theme-border to-transparent hidden md:block" />
-
-            <div className="space-y-10">
-              {EXPERIENCE_DATA.map((exp, idx) => (
+          <div className="space-y-10 lg:space-y-16">
+            {EXPERIENCE_DATA.map((exp, idx) => {
+              const right = idx % 2 === 1; // desktop: even cards left of the spine, odd right
+              return (
                 <motion.article
-                  key={idx}
-                  initial={{ opacity: 0, y: 50 }}
-                  whileInView={{ opacity: 1, y: 0 }}
-                  viewport={{ once: true, margin: "-60px" }}
-                  transition={{ duration: 0.6, ease, delay: idx * 0.05 }}
-                  className="relative md:pl-14 group"
+                  key={`${idx}-${isLg ? "lg" : "sm"}`} // remount once the breakpoint is known so the entrance direction matches
+                  initial={{ opacity: 0, x: isLg ? (right ? 48 : -48) : 0, y: isLg ? 0 : 50 }}
+                  whileInView={{ opacity: 1, x: 0, y: 0 }}
+                  viewport={viewport}
+                  transition={{ duration: 0.6, ease, delay: isLg ? 0 : idx * 0.05 }}
+                  className="relative md:pl-14 lg:pl-0 group"
                 >
                   {/* timeline node */}
-                  <div className="hidden md:flex absolute left-0 top-6 h-7 w-7 items-center justify-center">
-                    <span className="absolute inset-0 rounded-full bg-theme-accent/20 animate-ping opacity-60" />
+                  <div className="hidden md:flex absolute left-0 lg:left-1/2 lg:-translate-x-1/2 top-6 h-7 w-7 items-center justify-center">
+                    <span className="absolute inset-0 rounded-full bg-theme-accent/20 motion-safe:animate-ping opacity-60" />
                     <span className="relative h-4 w-4 rounded-full bg-theme-accent ring-4 ring-theme-surface" />
                   </div>
 
                   {/* card */}
-                  <div className="relative rounded-[2rem] border border-theme-border bg-theme-bg/70 backdrop-blur-md p-8 overflow-hidden transition-all duration-500 hover:-translate-y-1 hover:border-theme-accent/40 hover:shadow-[0_24px_60px_-20px_rgb(var(--theme-accent)/0.35)]">
+                  <div className={`relative lg:w-[calc(50%-3.5rem)] ${right ? "lg:ml-auto" : ""} rounded-[2rem] border border-theme-border bg-theme-bg/70 backdrop-blur-md p-8 overflow-hidden transition-all duration-500 hover:-translate-y-1 hover:border-theme-accent/40 hover:shadow-[0_24px_60px_-20px_rgb(var(--theme-accent)/0.35)]`}>
                     {/* shimmer top edge */}
                     <div className="absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-theme-accent/60 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500" />
                     {/* corner glow */}
@@ -194,18 +225,17 @@ const ExperienceSection = () => {
                     </p>
 
                     {/* achievements */}
-                    <div className="relative grid grid-cols-1 md:grid-cols-2 gap-x-6 gap-y-3 mb-7">
+                    <motion.div
+                      variants={achievementsStagger}
+                      initial="initial"
+                      whileInView="whileInView"
+                      viewport={viewport}
+                      className="relative grid grid-cols-1 md:grid-cols-2 gap-x-6 gap-y-3 mb-7"
+                    >
                       {exp.achievements.map((item, i) => (
                         <motion.div
                           key={i}
-                          initial={{ opacity: 0, x: -10 }}
-                          whileInView={{ opacity: 1, x: 0 }}
-                          viewport={{ once: true }}
-                          transition={{
-                            duration: 0.4,
-                            ease,
-                            delay: 0.1 + i * 0.05,
-                          }}
+                          variants={fadeInLeft}
                           className="flex items-start gap-3"
                         >
                           <CheckCircleIcon className="w-5 h-5 text-theme-accent shrink-0 mt-0.5" />
@@ -214,7 +244,7 @@ const ExperienceSection = () => {
                           </span>
                         </motion.div>
                       ))}
-                    </div>
+                    </motion.div>
 
                     {/* tech tags */}
                     <div className="relative flex flex-wrap gap-2 pt-6 border-t border-theme-border">
@@ -234,12 +264,12 @@ const ExperienceSection = () => {
                     </span>
                   </div>
                 </motion.article>
-              ))}
-            </div>
+              );
+            })}
           </div>
         </div>
       </div>
-    </section>
+    </div>
   );
 };
 

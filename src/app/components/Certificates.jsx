@@ -1,7 +1,9 @@
 "use client";
 import React, { useState } from "react";
+import Image from "next/image";
 import { motion, AnimatePresence } from "framer-motion";
 import { AcademicCapIcon, XMarkIcon, MagnifyingGlassPlusIcon } from "@heroicons/react/24/outline";
+import RevealText from "./RevealText";
 
 const certs = [
   { id: 1, title: 'Intership Certificate', provider: 'Software House', thumbnail: '/pic1.jpg' },
@@ -16,15 +18,18 @@ const CertificatesSection = () => {
   const [selectedCert, setSelectedCert] = useState(null);
 
   return (
-    <section className="py-20 px-4" id="certificates">
+    <div className="py-20 px-4">
       <div className="flex flex-col items-center mb-12">
         <div className="flex items-center gap-2 mb-4">
           <AcademicCapIcon className="w-6 h-6 text-theme-muted" />
           <span className="text-sm font-bold uppercase tracking-widest text-theme-muted">Achievements</span>
         </div>
-        <h2 className="text-4xl md:text-5xl font-black text-theme-text tracking-tighter text-center">
+        <RevealText
+          as="h2"
+          className="text-4xl md:text-5xl font-black text-theme-text tracking-tighter text-center"
+        >
           Certifications
-        </h2>
+        </RevealText>
       </div>
 
       {/* Certificates Grid */}
@@ -37,10 +42,12 @@ const CertificatesSection = () => {
             className="group cursor-pointer relative rounded-2xl overflow-hidden bg-theme-bg border border-theme-border shadow-sm hover:shadow-[0_12px_40px_rgb(var(--theme-accent)/0.10)] hover:border-theme-border-h transition-all"
           >
             <div className="relative h-48 w-full overflow-hidden">
-              <img
+              <Image
                 src={cert.thumbnail}
                 alt={cert.title}
-                className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110"
+                fill
+                sizes="(min-width: 1024px) 33vw, (min-width: 768px) 50vw, 100vw"
+                className="object-cover transition-transform duration-500 group-hover:scale-110"
               />
               <div className="absolute inset-0 bg-black/40 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center">
                 <MagnifyingGlassPlusIcon className="w-10 h-10 text-white" />
@@ -81,10 +88,13 @@ const CertificatesSection = () => {
 
               <div className="flex flex-col md:flex-row h-full max-h-[85vh]">
                 <div className="flex-1 bg-theme-muted-bg/30 dark:bg-theme-surface flex items-center justify-center overflow-hidden">
-                  <img
+                  <Image
                     src={selectedCert.thumbnail}
                     alt={selectedCert.title}
-                    className="max-w-full max-h-full object-contain"
+                    width={1600}
+                    height={1200}
+                    sizes="(min-width: 768px) 60vw, 100vw"
+                    className="w-auto h-auto max-w-full max-h-full object-contain"
                   />
                 </div>
                 <div className="p-8 md:w-80 flex flex-col justify-center bg-theme-bg">
@@ -105,7 +115,7 @@ const CertificatesSection = () => {
           </motion.div>
         )}
       </AnimatePresence>
-    </section>
+    </div>
   );
 };
 
