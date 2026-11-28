@@ -3,7 +3,7 @@ import { useEffect, useMemo, useRef, useState } from "react";
 import { Canvas, useFrame, useThree } from "@react-three/fiber";
 import { useTexture } from "@react-three/drei";
 import { useTheme } from "next-themes";
-import { AdditiveBlending, BackSide, BufferAttribute, BufferGeometry, Color, MathUtils, SRGBColorSpace } from "three";
+import { AdditiveBlending, BackSide, BufferAttribute, BufferGeometry, Color, MathUtils, NormalBlending, SRGBColorSpace } from "three";
 import { REDUCED_MOTION_QUERY, useMediaQuery } from "@/lib/media";
 import { useQualityStore } from "@/lib/store";
 import { useDevice } from "@/lib/useDevice";
@@ -61,24 +61,6 @@ const cloudFragment = /* glsl */ `
     float light = 0.15 + 0.85 * max(dot(normalize(vNormal), SUN), 0.0);
     gl_FragColor = vec4(vec3(light) * vec3(1.0, 0.93, 0.86), alpha * 0.85);
     #include <colorspace_fragment>
-  }
-`;
-
-// Fresnel atmosphere: only the BACK faces of a slightly bigger sphere are drawn. They show as a ring that
-// is brightest at the Earth's edge (faces seen edge-on glow most) and fades outward.
-const atmosphereVertex = /* glsl */ `
-  varying vec3 vNormal;
-  void main() {
-    vNormal = normalize(normalMatrix * normal);
-    gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.0);
-  }
-`;
-const atmosphereFragment = /* glsl */ `
-  uniform vec3 uColor;
-  varying vec3 vNormal;
-  void main() {
-    float intensity = pow(clamp(0.62 - dot(vNormal, vec3(0.0, 0.0, 1.0)), 0.0, 1.4), 4.0);
-    gl_FragColor = vec4(uColor * intensity, 1.0);
   }
 `;
 
@@ -163,6 +145,18 @@ const starFragment = /* glsl */ `
   }
 `;
 
+// Same points as above, but one flat colour (the theme accent) instead of per-star tints.
+const accentStarFragment = /* glsl */ `
+  uniform vec3 uColor;
+  varying float vAlpha;
+  void main() {
+    float d = length(gl_PointCoord - 0.5) * 2.0;
+    if (d > 1.0) discard;
+    gl_FragColor = vec4(uColor, pow(1.0 - d, 2.2) * vAlpha);
+    #include <colorspace_fragment>
+  }
+`;
+
 const STAR_TINTS = [
   [0.68, 0.78, 1.0], // blue-white
   [0.85, 0.9, 1.0],
@@ -182,7 +176,7 @@ function rng(seed) {
   };
 }
 
-function buildStars(bandCount, fieldCount) {
+function buildStars(bandCount, fieldCount, spread = 1) {
   const rand = rng(2024);
   const n = bandCount + fieldCount;
   const position = new Float32Array(n * 3);
@@ -198,8 +192,8 @@ function buildStars(bandCount, fieldCount) {
       lat = g * 0.2;
       lon = (rand() - 0.5) * 2.4;
     } else {
-      lat = (rand() - 0.5) * 1.5;
-      lon = (rand() - 0.5) * 2.6;
+      lat = (rand() - 0.5) * 1.5 * spread;
+      lon = (rand() - 0.5) * 2.6 * spread;
     }
     // Looking down -z: lon 0 is straight ahead.
     const r = 80;
@@ -252,6 +246,40 @@ function Sky({ low, reduceMotion }) {
   );
 }
 
+// Stars in the theme accent colour, scattered over the part of the sky the camera sees, around the Earth.
+function AccentStars({ color, dark, low, reduceMotion }) {
+  const ref = useRef();
+  const invalidate = useThree((s) => s.invalidate);
+  const geometry = useMemo(() => buildStars(0, low ? 120 : 260, 0.5), [low]);
+  const uniforms = useMemo(() => ({ uTime: { value: 0 }, uPixelRatio: { value: 1 }, uColor: { value: new Color() } }), []);
+  useEffect(() => () => geometry.dispose(), [geometry]);
+  useEffect(() => {
+    uniforms.uColor.value.set(color);
+    invalidate();
+  }, [color, uniforms, invalidate]);
+  useFrame((state, delta) => {
+    uniforms.uPixelRatio.value = state.gl.getPixelRatio();
+    if (reduceMotion) return;
+    uniforms.uTime.value += delta;
+    ref.current.rotation.z += delta * 0.004;
+  });
+  return (
+    <group ref={ref}>
+      <points geometry={geometry} renderOrder={-1} frustumCulled={false}>
+        <shaderMaterial
+          key={dark ? "dark" : "light"}
+          vertexShader={starVertex}
+          fragmentShader={accentStarFragment}
+          uniforms={uniforms}
+          blending={dark ? AdditiveBlending : NormalBlending}
+          transparent
+          depthWrite={false}
+        />
+      </points>
+    </group>
+  );
+}
+
 // Reads where the page is: `visible` fades the whole scene in at `startId` and out after `focusId`;
 // `focus` (0 -> 1) is how far `focusId` has arrived. Cheap: two rect reads per scroll frame.
 function useScrollState(startId, focusId, invalidate, setFrameloop, reduceMotion) {
@@ -292,7 +320,7 @@ function useScrollState(startId, focusId, invalidate, setFrameloop, reduceMotion
   return target;
 }
 
-function Globe({ atmosphereColor, startId, focusId, wrapRef, space, low, reduceMotion }) {
+function Globe({ starColor, dark, startId, focusId, wrapRef, low, reduceMotion }) {
   const { isMobile } = useDevice();
   const viewport = useThree((s) => s.viewport);
   const invalidate = useThree((s) => s.invalidate);
@@ -312,9 +340,8 @@ function Globe({ atmosphereColor, startId, focusId, wrapRef, space, low, reduceM
     () => ({
       earth: { uMap: { value: dayMap } },
       clouds: { uMap: { value: cloudMap } },
-      atmosphere: { uColor: { value: new Color(atmosphereColor) } },
     }),
-    [dayMap, cloudMap, atmosphereColor],
+    [dayMap, cloudMap],
   );
 
   useFrame((_, delta) => {
@@ -343,22 +370,9 @@ function Globe({ atmosphereColor, startId, focusId, wrapRef, space, low, reduceM
   const segments = low ? 48 : 96;
   return (
     <>
-      {space && <Sky low={low} reduceMotion={reduceMotion} />}
+      {dark && <Sky low={low} reduceMotion={reduceMotion} />}
+      <AccentStars color={starColor} dark={dark} low={low} reduceMotion={reduceMotion} />
       <group ref={moveRef}>
-        {/* Atmosphere sits outside the spinning group: it's a plain glow, rotation wouldn't show. */}
-        <mesh scale={1.15}>
-          <sphereGeometry args={[RADIUS, segments / 2, segments / 2]} />
-          <shaderMaterial
-            vertexShader={atmosphereVertex}
-            fragmentShader={atmosphereFragment}
-            uniforms={uniforms.atmosphere}
-            side={BackSide}
-            blending={AdditiveBlending}
-            transparent
-            depthWrite={false}
-          />
-        </mesh>
-
         <group rotation-x={TILT}>
           <group ref={spinRef}>
             <mesh>
@@ -384,12 +398,21 @@ function Globe({ atmosphereColor, startId, focusId, wrapRef, space, low, reduceM
 
 // A fixed, full-screen Earth in space behind the page. It fades in when `startId` scrolls into view, sits
 // centred, then drifts left and turns as `focusId` arrives (make room for content on the right), and fades
-// out after `focusId`. Space + Milky Way show in dark theme only. Client-only and lazy; mount through SceneMount.
-export default function ContactGlobe({ atmosphereColor = "#ff8a4c", startId = "certificates", focusId = "contact" }) {
+// out after `focusId`. Accent-coloured stars always show; the Milky Way shows in dark theme only. Client-only and lazy; mount through SceneMount.
+export default function ContactGlobe({ startId = "certificates", focusId = "contact" }) {
   const low = useQualityStore((s) => s.quality === "low");
   const reduceMotion = useMediaQuery(REDUCED_MOTION_QUERY);
   const { resolvedTheme } = useTheme();
   const [ready, setReady] = useState(false);
+  const [starColor, setStarColor] = useState("#e88d62");
+  // Read the accent from the page's CSS variable; next-themes updates the class after children's effects, so wait a frame.
+  useEffect(() => {
+    const id = requestAnimationFrame(() => {
+      const [r, g, b] = getComputedStyle(document.documentElement).getPropertyValue("--theme-accent").trim().split(/\s+/).map(Number);
+      if (![r, g, b].some(Number.isNaN) && b !== undefined) setStarColor(`rgb(${r}, ${g}, ${b})`);
+    });
+    return () => cancelAnimationFrame(id);
+  }, [resolvedTheme]);
   const wrapRef = useRef(null);
 
   return (
@@ -410,11 +433,11 @@ export default function ContactGlobe({ atmosphereColor = "#ff8a4c", startId = "c
         >
           <QualityMonitor />
           <Globe
-            atmosphereColor={atmosphereColor}
+            starColor={starColor}
             startId={startId}
             focusId={focusId}
             wrapRef={wrapRef}
-            space={resolvedTheme === "dark"}
+            dark={resolvedTheme === "dark"}
             low={low}
             reduceMotion={reduceMotion}
           />
