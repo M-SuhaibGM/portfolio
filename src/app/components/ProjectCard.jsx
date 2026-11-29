@@ -177,7 +177,7 @@ const ProjectCard = ({ project, index }) => {
           transition={{ duration: 0.3 }}
         >
           <motion.span
-            className="bg-theme-accent text-white px-8 py-4 rounded-full font-black text-sm shadow-2xl backdrop-blur-sm"
+            className="bg-theme-accent text-theme-bg px-8 py-4 rounded-full font-black text-sm shadow-2xl backdrop-blur-sm"
             animate={reduceMotion ? undefined : { y: [0, -8, 0] }}
             transition={reduceMotion ? undefined : { duration: 2, repeat: Infinity }}
           >
@@ -330,7 +330,7 @@ const ProjectCard = ({ project, index }) => {
             <Magnetic className="w-fit">
               <Link
                 href={caseStudyHref}
-                className="group/cs inline-flex items-center gap-2 px-6 py-3 rounded-full bg-theme-accent text-white text-xs font-black uppercase tracking-widest shadow-lg hover:shadow-xl transition-shadow focus:outline-none focus-visible:ring-4 focus-visible:ring-theme-border-h/50"
+                className="group/cs inline-flex items-center gap-2 px-6 py-3 rounded-full bg-theme-accent text-theme-bg text-xs font-black uppercase tracking-widest shadow-lg hover:shadow-xl transition-shadow focus:outline-none focus-visible:ring-4 focus-visible:ring-theme-border-h/50"
               >
                 Read case study
                 <ArrowRightIcon className="w-4 h-4 transition-transform group-hover/cs:translate-x-1" />

@@ -81,7 +81,7 @@ const HeroSection = () => {
             </span>
             <span className="block text-3xl sm:text-5xl lg:text-5xl xl:text-6xl font-black text-theme-text leading-[1.1] tracking-tight">
               Let&apos;s Build{" "}
-              <span className="text-transparent bg-clip-text bg-gradient-to-r from-theme-accent via-theme-muted to-theme-accent">
+              <span className="text-theme-accent">
                 Modern Web
               </span>{" "}
               Experiences Together
@@ -109,7 +109,7 @@ const HeroSection = () => {
               wrapper="span"
               speed={50}
               repeat={Infinity}
-              className="bg-gradient-to-r from-theme-accent to-theme-muted bg-clip-text text-transparent"
+              className="text-theme-accent"
             />
           </div>
 
@@ -124,7 +124,7 @@ const HeroSection = () => {
             <Magnetic strength={0.35}>
               <Link
                 href="#contact"
-                className="block px-8 md:px-10 py-3.5 md:py-4 rounded-full bg-theme-accent text-white font-black hover:bg-theme-text transition-all text-center shadow-lg shadow-theme-accent/20 hover:shadow-theme-accent/40 hover:scale-105 transform duration-300 group"
+                className="block px-8 md:px-10 py-3.5 md:py-4 rounded-full bg-theme-accent text-theme-bg font-black hover:bg-theme-text transition-all text-center shadow-lg shadow-theme-accent/20 hover:shadow-theme-accent/40 hover:scale-105 transform duration-300 group"
               >
                 <span className="flex items-center gap-2 justify-center">
                   Let&apos;s Talk
@@ -150,7 +150,7 @@ const HeroSection = () => {
               <React.Fragment key={stat.label}>
                 {i > 0 && <div className="w-px h-12 bg-theme-muted-bg" />}
                 <div className="text-center lg:text-left">
-                  <p className="text-3xl sm:text-4xl font-black bg-gradient-to-r from-theme-accent via-theme-muted to-theme-accent bg-clip-text text-transparent">
+                  <p className="text-3xl sm:text-4xl font-black text-theme-accent">
                     {stat.value}
                   </p>
                   <p className="text-sm text-theme-muted mt-1">{stat.label}</p>

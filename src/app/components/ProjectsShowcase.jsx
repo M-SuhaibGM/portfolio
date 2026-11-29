@@ -104,7 +104,7 @@ function Card({ project, index, featured, spotlight }) {
               target="_blank"
               rel="noopener noreferrer"
               aria-label={`${title} live demo`}
-              className={`${button} bg-theme-accent text-white hover:brightness-110`}
+              className={`${button} bg-theme-accent text-theme-bg hover:brightness-110`}
             >
               Live <ArrowTopRightOnSquareIcon className="h-4 w-4" />
             </Link>

@@ -137,7 +137,7 @@ const AboutSection = () => {
           <div className="mb-8">
             <SectionLabel index="01" title="About" className="mb-4" />
             <RevealText as="h2" className="text-5xl font-black mb-6 tracking-tighter text-theme-text">
-              About <span className="text-transparent bg-clip-text bg-gradient-to-r from-theme-accent to-theme-muted">Me</span>
+              About <span className="text-theme-accent">Me</span>
             </RevealText>
             <RevealLines className="text-lg lg:text-xl text-theme-muted leading-relaxed">
               Full-Stack Developer with hands-on experience building and deploying 6

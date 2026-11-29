@@ -40,7 +40,7 @@ const ProjectsSection = () => {
         >
           Case{" "}
           <motion.span
-            className="inline-block bg-gradient-to-r from-theme-accent via-theme-muted to-theme-accent bg-clip-text text-transparent"
+            className="inline-block text-theme-accent"
             animate={reduceMotion ? undefined : { backgroundPosition: ["0%", "100%", "0%"] }}
             transition={reduceMotion ? undefined : { duration: 8, repeat: Infinity }}
             style={{ backgroundSize: "200% 100%" }}

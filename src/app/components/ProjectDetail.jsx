@@ -72,7 +72,7 @@ const LinkButtons = ({ project }) => {
             target="_blank"
             rel="noopener noreferrer"
             aria-label={`${title} live demo`}
-            className="inline-flex items-center gap-2 px-7 py-3.5 rounded-full bg-theme-accent text-white text-xs font-black uppercase tracking-widest shadow-lg hover:shadow-xl transition-shadow focus:outline-none focus-visible:ring-4 focus-visible:ring-theme-border-h/50"
+            className="inline-flex items-center gap-2 px-7 py-3.5 rounded-full bg-theme-accent text-theme-bg text-xs font-black uppercase tracking-widest shadow-lg hover:shadow-xl transition-shadow focus:outline-none focus-visible:ring-4 focus-visible:ring-theme-border-h/50"
           >
             Live demo
             <ArrowTopRightOnSquareIcon className="w-4 h-4" />

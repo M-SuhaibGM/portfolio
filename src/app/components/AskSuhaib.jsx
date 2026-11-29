@@ -40,7 +40,7 @@ export default function AskSuhaib({
           onPointerEnter={preload}
           onFocus={preload}
           aria-haspopup="dialog"
-          className="fixed bottom-[max(1rem,env(safe-area-inset-bottom))] left-1/2 z-[70] flex min-h-[44px] -translate-x-1/2 items-center gap-2 rounded-full bg-theme-accent px-5 text-sm font-semibold text-white shadow-lg transition-transform hover:scale-105 focus:outline-none focus-visible:ring-4 focus-visible:ring-theme-border-h/50 motion-reduce:transition-none motion-reduce:hover:scale-100 md:bottom-6 md:left-auto md:right-6 md:translate-x-0"
+          className="fixed bottom-[max(1rem,env(safe-area-inset-bottom))] left-1/2 z-[70] flex min-h-[44px] -translate-x-1/2 items-center gap-2 rounded-full bg-theme-accent px-5 text-sm font-semibold text-theme-bg shadow-lg transition-transform hover:scale-105 focus:outline-none focus-visible:ring-4 focus-visible:ring-theme-border-h/50 motion-reduce:transition-none motion-reduce:hover:scale-100 md:bottom-6 md:left-auto md:right-6 md:translate-x-0"
         >
           <ChatBubbleLeftRightIcon className="h-5 w-5" aria-hidden="true" />
           {label}

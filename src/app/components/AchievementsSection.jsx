@@ -92,7 +92,7 @@ export default function AchievementsSection({ className = "" }) {
         >
           <SectionLabel index="05" title="Achievements" className="mb-6" />
 
-          <h2 className="text-4xl sm:text-5xl font-bold bg-gradient-to-r from-theme-accent via-theme-muted to-theme-accent dark:from-white dark:via-theme-muted dark:to-white bg-clip-text text-transparent">
+          <h2 className="text-4xl sm:text-5xl font-bold text-theme-text">
             Impact &amp; Milestones
           </h2>
           <RevealLines className="mt-4 text-lg text-theme-muted max-w-2xl mx-auto">

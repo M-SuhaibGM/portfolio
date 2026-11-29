@@ -203,7 +203,7 @@ export default function ChatPanel({
             if (m.role === "user") {
               return (
                 <div key={i} className="flex justify-end">
-                  <p className="max-w-[85%] whitespace-pre-wrap break-words rounded-2xl rounded-br-md bg-theme-accent px-4 py-2 text-sm text-white">
+                  <p className="max-w-[85%] whitespace-pre-wrap break-words rounded-2xl rounded-br-md bg-theme-accent px-4 py-2 text-sm text-theme-bg">
                     {m.content}
                   </p>
                 </div>
@@ -273,7 +273,7 @@ export default function ChatPanel({
             type="submit"
             disabled={busy || !input.trim()}
             aria-label="Send"
-            className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-theme-accent text-white transition-opacity disabled:opacity-40 focus:outline-none focus-visible:ring-2 focus-visible:ring-theme-accent focus-visible:ring-offset-2"
+            className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-theme-accent text-theme-bg transition-opacity disabled:opacity-40 focus:outline-none focus-visible:ring-2 focus-visible:ring-theme-accent focus-visible:ring-offset-2"
           >
             <PaperAirplaneIcon className="h-5 w-5" />
           </button>

@@ -116,7 +116,7 @@ export default function ContactForm() {
       <button
         type="submit"
         disabled={status === "sending"}
-        className="relative group overflow-hidden bg-theme-accent text-white font-bold py-3 px-6 min-h-[44px] rounded-xl transition-all active:scale-95 disabled:opacity-50 hover:bg-theme-text"
+        className="relative group overflow-hidden bg-theme-accent text-theme-bg font-bold py-3 px-6 min-h-[44px] rounded-xl transition-all active:scale-95 disabled:opacity-50 hover:bg-theme-text"
       >
         <span className="relative z-10 flex items-center justify-center gap-2">
           {status === "sending" ? "Sending..." : "Shoot Message"}
